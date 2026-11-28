@@ -150,6 +150,95 @@ html body.lt.lt[data-visual="classico"]:not([data-escuro="1"]){--line:#B3AEA2!im
 html body.lt.lt .card.list>.en-dia.en-dia:not(:first-child),html body.lt.lt .card.list>.en-cid.en-cid:not(.en-dia+.en-cid){border-top:1px solid var(--line)!important;margin-top:6px;padding-top:10px}
 html body.lt.lt .card.list>.li.tc-li.tc-li+.li.tc-li.tc-li{border-top:1px solid color-mix(in srgb,var(--line) 45%,transparent)!important}
 html body.lt.lt .card.list>.en-cid.en-cid+.li.tc-li{border-top:0!important}
+/* Por cliente/fornecedor: cards da lista juntos dentro do grupo, sem espaço entre eles (nome e data numa linha) */
+html body.lt.lt .vc-grps .li.tc-li:not(.x){display:flex!important;align-items:center;justify-content:space-between;gap:12px}
+html body.lt.lt .vc-grps .li.tc-li>span:first-child{flex:1 1 0;min-width:0}
+html body.lt.lt .vc-grps .li.tc-li>span:first-child>b,html body.lt.lt .vc-grps .li.tc-li>span:first-child>small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Grupos de Por cliente/fornecedor: um só card; cards completos da lista dentro, sem espaço */
+.g-lt{display:none!important}
+/* Light ligado: grupo = um só card (contorno forte por fora, linhas fracas por dentro); ao expandir, mostra os cards completos da lista, sem espaço */
+html body.lt.lt .card.list.vc-grps.vc-grps .cx-grp{display:block;margin:0}
+html body.lt.lt .card.list.vc-grps.vc-grps .cx-grp .g-ld{display:block}
+html body.lt.lt .card.list.vc-grps.vc-grps .cx-grp .g-ld .item.tc{margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;padding-left:14px!important;padding-right:14px!important}
+html body.lt.lt .card.list.vc-grps.vc-grps .cx-grp .cx-gh ~ .g-ld .item.tc{border-top:1px solid rgba(128,128,128,.55)!important}
+/* Caixa (card aberto): distância entre o título e a busca igual à da lista de movimentações */
+html body.lt.lt[data-light="1"] .cx-det .cx-fbar,html body.lt.lt[data-light="1"] .cx-corpo .cx-fbar{margin-top:-14px!important}
+html body.lt.lt[data-light="1"] .sec-h:has(+ .cx-fbar){margin-bottom:0!important}
+/* Caixa (card aberto), com Light ligado e desligado: mesma distância (6 px) entre título, busca, total/filtros e lançamentos */
+html body.lt.lt .cx-det .cx-fbar,html body.lt.lt .cx-corpo .cx-fbar{gap:6px!important;margin-top:-14px!important;margin-bottom:0!important}
+html body.lt.lt .cx-det .cx-fbar .bs-search,html body.lt.lt .cx-corpo .cx-fbar .bs-search{margin-bottom:0!important}
+html body.lt.lt .cx-det .cx-fbar .cx-ftot,html body.lt.lt .cx-corpo .cx-fbar .cx-ftot{margin-top:0!important;margin-bottom:0!important}
+html body.lt.lt .sec-h:has(+ .cx-fbar){margin-bottom:0!important}
+html body.lt.lt .cx-det .cx-fbar+.cx-grps,html body.lt.lt .cx-det .cx-fbar+.card.list{margin-top:-14px!important}
+/* Fluxo de caixa > A receber: inicial do cliente centralizada na altura do card */
+html body.lt.lt .li.li-2l[data-col="vendas"]:has(>.cx-v)>.av{align-self:center!important;justify-self:center!important;margin:0!important;grid-row:1/-1!important}
+html body.lt.lt .li.li-2l[data-col="vendas"]:has(>.cx-v){align-items:center!important}
+/* Vendas/Compras agrupadas: um card único por cliente/fornecedor, com os lançamentos dentro */
+html body.lt.lt.lt .app .card.list.vc-grps.vc-grps{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;overflow:visible!important;display:flex!important;flex-direction:column!important;gap:6px!important}
+html body.lt.lt.lt .app .card.list.vc-grps.vc-grps>.cx-grp.cx-grp+.cx-grp.cx-grp{border-top:1px solid var(--line)!important}
+html body.lt.lt.lt .app .card.list.vc-grps.vc-grps>.cx-grp.cx-grp:has(>.cx-gh[aria-expanded="true"]){border:2px solid var(--accent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)!important}
+html body.lt.lt.lt .app .card.list.vc-grps.vc-grps .cx-grp.cx-grp>.cx-gh[aria-expanded="true"]+.li.li{border-top:1px solid var(--accent)!important}
+html body.lt.lt.lt .app .card.list.vc-grps.vc-grps .cx-grp.cx-grp>.cx-gh+.g-lt+.g-ld .item.tc{border-top:0!important}
+html body.lt.lt.lt .app .card.list.vc-grps.vc-grps .cx-grp.cx-grp>.cx-gh[aria-expanded="true"]+.g-lt+.g-ld .item.tc{border-top:1px solid var(--accent)!important}
+html body.lt.lt.lt .app .card.list.vc-grps.vc-grps>.cx-grp.cx-grp{background:var(--surface)!important;border:1px solid var(--line)!important;box-shadow:var(--card-shadow)!important;border-radius:16px!important;overflow:hidden!important;margin:0!important;padding:0!important}
+/* ícone de venda/compra: fica ao lado das duas linhas (nome e data/hora) */
+.tc-ico.side{width:32px;height:40px;border-radius:10px;margin:0;position:absolute}
+html body.lt.lt .item.tc.has-side{position:relative!important;padding-left:58px!important}
+html body.lt.lt .card.list.vc-grps.vc-grps .cx-grp .g-ld .item.tc.has-side{padding-left:58px!important}
+html body.lt.lt .item.tc.has-side>.tc-ico.side{position:absolute!important;left:14px!important;top:12px!important;width:32px!important;height:40px!important;grid-column:auto!important;grid-row:auto!important;align-self:auto!important}
+html body.lt.lt .rw-side{position:relative!important;display:block!important;padding-left:44px!important;min-width:0}
+html body.lt.lt .rw-side>.tc-ico.side{position:absolute!important;left:0!important;top:50%!important;transform:translateY(-50%)!important;width:34px!important;height:40px!important;grid-row:auto!important;grid-column:auto!important}
+html body.lt.lt .rw-side>small{white-space:nowrap}
+/* ícone só no cabeçalho do cliente/fornecedor; lançamentos de dentro do grupo ficam sem ícone */
+.vc-grps .cx-gh .cx-gn{display:flex!important;align-items:center;gap:10px;min-width:0}
+.vc-grps .cx-gh .cx-gtx{display:flex;flex-direction:column;min-width:0}
+.vc-grps .cx-gh .cx-gtx>b,.vc-grps .cx-gh .cx-gtx>small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vc-grps .cx-gh .tc-ico.gh{width:30px!important;height:30px!important}
+.vc-grps .cx-gh .tc-ico.gh{width:44px!important;height:44px!important;border-radius:14px!important;background:color-mix(in srgb,var(--accent) 18%,transparent)!important}
+.vc-grps .cx-gh .tc-ico.gh svg{width:22px!important;height:22px!important}
+.vc-grps .cx-gh .tc-ico.gh svg{display:block!important;position:static!important;margin:0!important;flex:none}
+/* largura: os cards de grupo não podem passar da tela (light desligado) */
+html body.lt.lt .card.list.vc-grps.vc-grps{min-width:0!important;max-width:100%!important;width:100%!important;box-sizing:border-box!important}
+html body.lt.lt .card.list.vc-grps.vc-grps>.cx-grp.cx-grp{min-width:0!important;max-width:100%!important;width:100%!important;box-sizing:border-box!important}
+html body.lt.lt .vc-grps .cx-gh{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+html body.lt.lt .vc-grps .cx-gh .cx-gn{flex:1 1 auto!important;min-width:0!important}
+html body.lt.lt .vc-grps .cx-gh .cx-gtx{min-width:0!important}
+html body.lt.lt .vc-grps .cx-gh .cx-gv{flex:none!important}
+.vc-grps .cx-gh .tc-ico.gh{display:flex!important;align-items:center!important;justify-content:center!important;position:static!important}
+.tc-ico.gh{width:34px;height:34px;border-radius:10px;flex:none}
+.tc-ico.gh svg{width:16px;height:16px}
+html body.lt.lt .card.list.vc-grps.vc-grps .cx-grp .tc-ico.side,html body.lt.lt .card.list.vc-grps.vc-grps .cx-grp .tc-ico.sm,html body.lt.lt .card.list.vc-grps.vc-grps .cx-grp .rw-side>.tc-ico.side{display:none!important}
+html body.lt.lt .card.list.vc-grps.vc-grps .cx-grp .g-ld .item.tc.has-side{padding-left:14px!important}
+html body.lt.lt .card.list.vc-grps.vc-grps .cx-grp .rw-side{padding-left:0!important}
+/* filtro Lista: sem ícone nos cards; o ícone fica só no cabeçalho dos clientes/fornecedores */
+html body.lt.lt .item.tc.has-side>.tc-ico.side{display:none!important}
+html body.lt.lt .item.tc.has-side{padding-left:14px!important}
+/* Fluxo de caixa: linha na cor do contorno só entre o título do grupo e o primeiro lançamento */
+html body.lt.lt.lt .app .card.list.cx-grps.cx-grps .cx-grp.cx-grp>.cx-gh[aria-expanded="true"]+.li.li,html body.lt.lt.lt .app .card.list.cx-grps.cx-grps .cx-grp.cx-grp>.cx-gh[aria-expanded="true"]+.item.tc{border-top:1px solid var(--accent)!important}
+html body.lt.lt.lt .app .card.list.cx-grps.cx-grps .cx-grp.cx-grp>.cx-gh[aria-expanded="true"]+.g-lt+.g-ld .item.tc{border-top:1px solid var(--accent)!important}
+/* Fluxo de caixa: título da linha de filtros igual ao de Vendas e Compras */
+html body.lt.lt .cx-ftot>span:first-child{font-size:16px!important;font-weight:700!important;color:var(--ink,#141416)!important}
+/* Fluxo de caixa: um card por cliente/fornecedor/tipo de despesa, com os lançamentos dentro */
+html body.lt.lt.lt .app .card.list.cx-grps.cx-grps:not(.vc-grps){background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;overflow:visible!important;display:flex!important;flex-direction:column!important;gap:6px!important;width:100%!important;box-sizing:border-box!important;min-width:0!important;max-width:100%!important}
+html body.lt.lt.lt .app .card.list.cx-grps.cx-grps:not(.vc-grps)>.cx-grp.cx-grp{background:var(--surface)!important;border:1px solid var(--line)!important;box-shadow:var(--card-shadow)!important;border-radius:16px!important;overflow:hidden!important;margin:0!important;padding:0!important;width:100%!important;box-sizing:border-box!important;min-width:0!important;max-width:100%!important}
+html body.lt.lt.lt .app .card.list.cx-grps.cx-grps:not(.vc-grps)>.cx-grp.cx-grp+.cx-grp.cx-grp{border-top:1px solid var(--line)!important}
+html body.lt.lt.lt .app:has(.cx-kpis .kpi.on) .card.list.cx-grps.cx-grps:not(.vc-grps)>.cx-grp.cx-grp+.cx-grp.cx-grp{border-top:1px solid var(--line)!important;margin-top:0!important}
+html body.lt.lt.lt .app:has(.cx-kpis .kpi.on) .card.list.cx-grps.cx-grps:not(.vc-grps){display:flex!important;gap:6px!important;border:0!important;background:transparent!important}
+html body.lt.lt.lt .app .card.list.cx-grps.cx-grps:not(.vc-grps)>.cx-grp.cx-grp:has(>.cx-gh[aria-expanded="true"]){border:2px solid var(--accent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)!important}
+html body.lt.lt.lt .app:has(.cx-kpis .kpi.on) :is(.cx-corpo,.cx-det) .card.list.cx-grps.cx-grps:not(.vc-grps){border:0!important;box-shadow:none!important;background:transparent!important;border-radius:0!important;padding:0!important;overflow:visible!important;display:flex!important;flex-direction:column!important;gap:6px!important;margin-top:-14px!important}
+html body.lt.lt.lt .app:has(.cx-kpis .kpi.on) :is(.cx-corpo,.cx-det) .card.list.cx-grps.cx-grps:not(.vc-grps)>.cx-grp.cx-grp{background:var(--surface)!important;border:1px solid var(--line)!important;box-shadow:var(--card-shadow)!important;border-radius:16px!important;overflow:hidden!important;margin:0!important;padding:0!important;width:100%!important;box-sizing:border-box!important;min-width:0!important}
+html body.lt.lt.lt .app:has(.cx-kpis .kpi.on) :is(.cx-corpo,.cx-det) .card.list.cx-grps.cx-grps:not(.vc-grps)>.cx-grp.cx-grp+.cx-grp.cx-grp{border-top:1px solid var(--line)!important}
+html body.lt.lt.lt .app:has(.cx-kpis .kpi.on) :is(.cx-corpo,.cx-det) .card.list.cx-grps.cx-grps:not(.vc-grps)>.cx-grp.cx-grp:has(>.cx-gh[aria-expanded="true"]){border:2px solid var(--accent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)!important}
+/* ícone de venda/compra/despesa nos cards do Fluxo de caixa */
+.tc-ico.kp{width:24px;height:24px;border-radius:8px;margin:0 6px 0 0;vertical-align:middle;display:inline-flex}
+.tc-ico.kp svg{width:13px;height:13px}
+html body.lt.lt .cx-kpis .kpi>small{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:0!important;line-height:1.2!important}
+html body.lt.lt .cx-kpis .kpi>small>.tc-ico.kp{margin:0!important;flex:none!important;align-self:center!important;width:22px!important;height:22px!important;position:relative!important;top:4px!important}
+html body.lt.lt .cx-gh .cx-gn:has(>.tc-ico.gh){display:flex!important;align-items:center!important;gap:10px!important;min-width:0!important;flex:1 1 auto!important}
+html body.lt.lt .cx-gh .cx-gn:has(>.tc-ico.gh) .cx-gtx{display:flex!important;flex-direction:column!important;min-width:0!important}
+html body.lt.lt .cx-gh .cx-gn:has(>.tc-ico.gh) .cx-gtx>b,html body.lt.lt .cx-gh .cx-gn:has(>.tc-ico.gh) .cx-gtx>small{display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html body.lt.lt .cx-gh .tc-ico.gh{width:34px!important;height:34px!important;flex:none!important;border-radius:10px!important;display:flex!important;align-items:center!important;justify-content:center!important;background:color-mix(in srgb,var(--accent) 18%,transparent)!important}
+html body.lt.lt .cx-gh .tc-ico.gh svg{width:16px!important;height:16px!important;display:block!important;margin:0!important}
 /* linhas A receber / A pagar: título + valor na 1ª linha; nome inteiro na 2ª; ação na 3ª só se houver "cobrar" */
 html body.lt.lt .li.li-2l:has(>.cx-v){display:grid!important;grid-template-columns:42px minmax(0,1fr) auto!important;grid-template-rows:auto auto auto!important;column-gap:12px!important;row-gap:3px!important;align-items:center!important}
 html body.lt.lt .li.li-2l:has(>.cx-v)>.av{grid-row:1/-1!important;grid-column:1!important;align-self:center!important}
@@ -222,8 +311,6 @@ html body.lt .cx-det .cx-ftot .chip{border-radius:7px!important}
 .lt[data-light="1"] .item.tc.exp .tc-more{background:rgba(255,255,255,.75)!important;color:#111!important;-webkit-text-fill-color:#111!important;border-radius:999px!important;padding:5px 12px!important;box-shadow:none!important;border:0!important}
 .lt[data-light="1"] .item.tc.exp .acts{gap:0!important;justify-content:space-between!important}
 .lt[data-light="1"] .item.tc.exp .acts button.btn.btn.btn:first-child{padding-left:0!important}
-.lt[data-light="1"] .item.tc.now:not(.exp){border:0!important;box-shadow:none!important;outline:0!important}
-html body.lt .app .item.tc.now:not(.exp):not(.exp),html body.lt .app .item.tc.now:not(.exp):not(.exp):not(.exp){border:0!important;border-width:0!important;box-shadow:none!important;outline:0!important}
 .lt[data-light="1"] .item.tc.exp .acts button.btn.btn.btn{padding:6px 10px!important}
 .lt[data-light="1"] .item.tc.exp .acts button.btn.btn.btn:first-child{padding-left:0!important}
 .lt[data-light="1"] .item.tc.exp,.lt[data-light="1"] .item.tc.now.exp{border:2px solid var(--accent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)!important}
@@ -364,6 +451,17 @@ window.addEventListener('appinstalled', function(){
   }
 });
 </script>
+<style id="bs-clear-css">
+.bs-search .bs-clear{display:none;flex:none;align-items:center;justify-content:center;width:28px;height:28px;margin:0;padding:0;border:0;border-radius:999px;background:rgba(128,128,128,.22);color:var(--muted,#777);cursor:pointer}
+.bs-search.has-v .bs-clear{display:inline-flex}
+.bs-search .bs-clear svg{width:14px;height:14px;display:block}
+</style>
+<style id="now-border-fix">html body.lt .app .item.tc.now:not(.exp){box-shadow:none!important;outline:0!important;border-color:var(--line)!important}</style>
+<style id="cx-kpi-ico-tema">html body.lt .cx-kpis .kpi>small>.tc-ico.kp{background:transparent!important;box-shadow:none!important;border:0!important;color:var(--accent)!important}</style>
+<style id="vc-largura-cliente">html body.lt.lt.lt .app:not(:has(.cx-hero))>.card.list.cx-grps.cx-grps:not(.vc-grps){background:transparent!important;border:0!important;box-shadow:none!important;outline:0!important;border-radius:0!important;padding:0!important;margin-left:-12px!important;margin-right:-12px!important;width:calc(100% + 24px)!important;max-width:calc(100% + 24px)!important;flex:0 0 auto!important;box-sizing:border-box!important}</style>
+<style id="vc-item-linha">html body.lt.lt.lt .app .cx-grp .g-ld>.item.tc{border:0!important;box-shadow:none!important;border-radius:0!important;background:transparent!important;outline:0!important}</style>
+<style id="vc-linha-titulo">html body.lt.lt.lt .app .cx-grp>.cx-gh+.g-ld{border-top:1px solid var(--accent)!important}</style>
+<style id="lista-sem-moldura">html body.lt.lt.lt .app:has(.cx-kpis .kpi.on):not(:has(.cx-hero)) .stack:has(>article.item){border:0!important;box-shadow:none!important;background:transparent!important;padding:0!important;outline:0!important}</style><style id="vc-lancamento-linha">html body.lt.lt.lt .app .cx-grp .g-ld+.g-ld>.item.tc{border-top:1px solid rgba(128,128,128,.55)!important}</style><style id="sem-selecao-texto">html,body,body *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent}input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}</style><style id="pills-claro-desligado">html [data-visual="classico"][data-light="0"] .item.tc .pills{gap:4px!important}html [data-visual="classico"][data-light="0"] .item.tc .pill{padding:3px 7px!important;font-size:10.5px!important}</style><style id="pills-claro-ligado">html [data-visual="classico"][data-light="1"] .item.tc .pill{font-size:12px!important;padding:0 6px 0 0!important}</style>
 </head>
 <body>
 <title>Morangos · Gestão</title>
@@ -4900,7 +4998,7 @@ function abrirWhatsAppCobranca(devedor, customMsg) {
   const msg = customMsg || geraTextoCobranca(devedor);
   recordCobrancaEnvio(devedor.key);
   if (devedor.cliente?.nome) recordCobrancaEnvio(devedor.cliente.nome);
-  const url = `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+  const url = `whatsapp://send?phone=${num}&text=${encodeURIComponent(msg)}`;
   const w = window.open(url, '_blank');
   if (!w) { const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); }
   toast('Abrindo o WhatsApp…');
@@ -5269,7 +5367,7 @@ function transmAbrirWa(item, msg) {
   if (!item.tel) { toast('Cliente sem número de telefone cadastrado.'); return false; }
   const num = item.tel.length <= 11 ? '55' + item.tel : item.tel;
   transmRegistra(item.id);
-  window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(msg), '_blank');
+  window.open('whatsapp://send?phone=' + num + '&text=' + encodeURIComponent(msg), '_blank');
   return true;
 }
 function transmSalvaMsg() { const m = document.getElementById('transm-msg'); if (m) ls.set('mmr-transm-msg', m.value); }
@@ -5469,6 +5567,7 @@ const _t0 = Date.now(); /* logo após abrir/atualizar não mostra a sombra do to
 addEventListener('scroll', () => document.body.classList.toggle('rolou', window.scrollY > 4 && Date.now() - _t0 > 700), { passive: true });
 addEventListener('resize', () => cabecalhoFixo());
 function go(page) {
+  if (ui.g !== page && ui.cxo) Object.keys(ui.cxo).forEach(k => { if (/^(vg|kg)\|/.test(k)) delete ui.cxo[k]; });
   ui.g = page;
   ui.sheet = null; document.getElementById('modal-root').innerHTML = ''; render(); window.scrollTo(0, 0);
 }
@@ -5551,7 +5650,7 @@ const statusPill = s => `<span class="pill ${STATUS_PILL[s] || 'p-gray'}">${STAT
 const origemTxt = v => v.origem === 'app' ? 'pelo app' : v.origem === 'chat' ? 'pelo chat' : 'avulsa';
 /* card padronizado: 5 linhas fixas (título+valor, info, detalhe, etiquetas, botões), toque abre a edição */
 const abrevNome = (n, max = 0) => { n = String(n || '').trim(); if (n.length <= max) return n; const p = n.split(/\s+/); if (p.length < 3) return n; const lig = /^(d[aeo]s?|e)$/i; const mid = p.slice(1, -1).map(w => lig.test(w) ? w : w[0].toUpperCase() + '.'); let r = [p[0], ...mid, p[p.length - 1]].join(' '); if (r.length > max) r = [p[0], ...mid.filter(w => !lig.test(w)), p[p.length - 1]].join(' '); return r; };
-const tcard = ({ act, id, cls = '', lead = '', title, val, meta, det, pills, acts }) => `<article class="item tc ${cls}" data-act="${act}" data-id="${id}" tabindex="0" aria-label="${esc(title)}: tocar para editar">
+const tcard = ({ act, id, cls = '', lead = '', side = '', title, val, meta, det, pills, acts }) => `<article class="item tc ${cls}" data-act="${act}" data-id="${id}" tabindex="0" aria-label="${esc(title)}: tocar para editar">${side}
     <div class="tc-l1">${lead}<b class="tc-t" data-full="${esc(title)}">${esc(title)}</b><span class="val">${val}</span></div>
     <div class="tc-r2"><small class="tc-1"><span>${meta || '&nbsp;'}</span></small><button type="button" class="tc-more tc-edit" data-act="${act}" data-id="${id}">Editar</button></div>
     <small class="tc-1 tc-det"><span>${det || '&nbsp;'}</span></small>
@@ -6186,7 +6285,7 @@ function vendaItem(v) {
       ${vLiq(v) > 0 && (v.pago || v.status === 'entregue') ? `<button class="btn small ghost" data-act="estornar" data-col="vendas" data-id="${v.id}" ${W()}>Estornar</button>` : ''}
       ${next ? `<button class="btn small" data-act="status" data-id="${v.id}" data-v="${next[0]}" ${W()}>${next[1]}</button>` : ''}
       ${v.status !== 'entregue' && !v.pago ? `<button class="btn small ghost" data-act="cancelar" data-id="${v.id}" ${W()}>Cancelar</button>` : ''}`;
-  return tcard({ act: 'editar-venda', id: v.id, title: v.cliente?.nome || 'Cliente avulso', val: money(v.total),
+  return tcard({ act: 'editar-venda', id: v.id, cls: 'has-side', side: `<span class="tc-ico side">${ic('receipt')}</span>`, title: v.cliente?.nome || 'Cliente avulso', val: money(v.total),
     meta: fmtDT(v.ts),
     det: esc(['Venda ' + origemTxt(v), v.cliente?.endereco || 'Sem endereço', itemsText(v.itens)].join(' · ')) + (v.obs ? ' · ' + esc(v.obs) : ''),
     pills: `${statusPill(v.status)}${v.status !== 'cancelado' ? pagoPill(v) : ''}${estPill('vendas', v)}${formaPill(v.forma)}`, acts });
@@ -6216,11 +6315,11 @@ function gVendas() {
   const list = base.filter(v => !qv || bnorm([v.cliente?.nome, v.cliente?.endereco, cidadeEntrega(v), itemsText(v.itens), v.obs, FORMAS[v.forma] || v.forma, money(v.total)].filter(Boolean).join(' ')).includes(qv));
   const tot = list.filter(v => v.status !== 'cancelado').reduce((s, v) => s + v.total, 0);
   const porCid = ui.vg === 'cliente';
-  const agrupaCid = (() => { if (!porCid) return ''; const m = new Map(); list.forEach(v => { const c = v.cliente?.nome || 'Cliente avulso'; if (!m.has(c)) m.set(c, []); m.get(c).push({ valor: v.status === 'cancelado' ? 0 : (Number(v.total) || 0), li: `<div class="li tc-li li-2l" data-act="cx-det" data-col="vendas" data-id="${v.id}" tabindex="0"><span class="av">${esc(c[0] || 'A')}</span><b>Venda${v.forma ? `<span class="hf"> · ${esc(FORMAS_CURTO[v.forma] || FORMAS[v.forma] || v.forma)}</span>` : ''}<span class="hf"> · ${new Date(v.ts).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}</span></b><span class="cx-v"><span class="val">${money(v.total)}</span></span><span class="nm" data-nome="${esc(c)}" data-dt="">${esc(c)}</span></div>` }); });
+  const agrupaCid = (() => { if (!porCid) return ''; const m = new Map(); list.forEach(v => { const c = v.cliente?.nome || 'Cliente avulso'; if (!m.has(c)) m.set(c, []); m.get(c).push({ valor: v.status === 'cancelado' ? 0 : (Number(v.total) || 0), li: `<div class="g-lt"><div class="li tc-li" data-act="cx-det" data-col="vendas" data-id="${v.id}" tabindex="0"><span class="rw-side"><span class="tc-ico side">${ic('receipt')}</span><b>${esc(c)}</b><small>${fmtDT(v.ts)}</small></span><span style="text-align:right;flex:none"><span class="val" style="display:block">${money(v.total)}</span><small style="display:block;color:var(--accent);font-weight:700">Editar</small></span></div></div><div class="g-ld">${vendaItem(v)}</div>` }); });
     return cxGruposLi('vg', [...m.entries()].sort((a, b) => a[0].localeCompare(b[0], 'pt-BR'))); })();
-  return pageHeaderFixo('Vendas', btnImportar, `<div class="vsel">${[['vt', 'Tipo de venda', VTIPOS[ui.vt]], ['vf', 'Pedido', VPED[ui.vf]], ['vp', 'Período', vPerLabel()]].map(([k, l, val]) => `<button data-act="vsel" data-v="${k}" aria-label="${l}: ${val}"><small>${l}</small><span><b>${val}</b>${ic('down')}</span></button>`).join('')}</div>`) +
-    (ui.vf === 'receber' ? '' : buscaBox('vd', 'vq', ui.vq, 'Buscar cliente, produto, cidade ou valor')) + `<div class="kpis cx-kpis"><button class="kpi" data-act="filter" data-k="vf" data-v="todas" aria-label="Vendido no período: ${money(vendidoPer)}, ${list.length} vendas"><small>Vendido no período</small><b>${money(vendidoPer)}</b><span class="s"><span>${list.length} ${list.length === 1 ? 'venda' : 'vendas'}</span><span>Ver</span></span></button><button class="kpi ${arT.length ? 'alert' : ''} ${ui.vf === 'receber' ? 'on' : ''}" ${ui.vf === 'receber' ? 'data-act="filter" data-k="vf" data-v="todas"' : 'data-act="go-vendas-receber"'} aria-pressed="${ui.vf === 'receber'}" aria-label="Vendas a receber, todas em aberto: ${money(arV)}. ${ui.vf === 'receber' ? 'Fechar e voltar a Todos' : 'Ver'}"><small>Vendas a receber</small><b>${money(arV)}</b><span class="s"><span>${arT.length} ${arT.length === 1 ? 'venda' : 'vendas'}</span><span>${ui.vf === 'receber' ? 'Fechar' : 'Ver'}</span></span></button></div>
-    ${ui.vf === 'receber' ? cxReceberHTML(arT.slice().sort((a, b) => a.ts - b.ts), `<button class="link" data-act="filter" data-k="vf" data-v="todas">Fechar</button>`, '', false) : `<div class="sec-h"><h2>Vendas · ${list.length}</h2><div class="cx-fseg sec-seg"><button class="chip" data-act="filter" data-k="vg" data-v="cliente" aria-pressed="${porCid}">Por cliente</button><button class="chip" data-act="filter" data-k="vg" data-v="lista" aria-pressed="${!porCid}">Lista</button></div><span class="muted num">${money(tot)}</span></div>
+  return pageHeaderFixo('Vendas' + (ui.vf === 'receber' ? ' · A receber' : ''), btnImportar, `<div class="vsel">${[['vt', 'Tipo de venda', VTIPOS[ui.vt]], ['vf', 'Pedido', VPED[ui.vf]], ['vp', 'Período', vPerLabel()]].map(([k, l, val]) => `<button data-act="vsel" data-v="${k}" aria-label="${l}: ${val}"><small>${l}</small><span><b>${val}</b>${ic('down')}</span></button>`).join('')}</div>`) +
+    (ui.vf === 'receber' ? buscaBox('cx', 'cxq', ui.cxq, 'Buscar cliente') : buscaBox('vd', 'vq', ui.vq, 'Buscar cliente, produto, cidade ou valor')) + `<div class="kpis cx-kpis"><button class="kpi" data-act="filter" data-k="vf" data-v="todas" aria-label="Vendido no período: ${money(vendidoPer)}, ${list.length} vendas"><small>Vendido no período</small><b>${money(vendidoPer)}</b><span class="s"><span>${list.length} ${list.length === 1 ? 'venda' : 'vendas'}</span><span>Ver</span></span></button><button class="kpi ${arT.length ? 'alert' : ''} ${ui.vf === 'receber' ? 'on' : ''}" ${ui.vf === 'receber' ? 'data-act="filter" data-k="vf" data-v="todas"' : 'data-act="filter" data-k="vf" data-v="receber"'} aria-pressed="${ui.vf === 'receber'}" aria-label="Vendas a receber, todas em aberto: ${money(arV)}. ${ui.vf === 'receber' ? 'Fechar e voltar a Todos' : 'Ver'}"><small>Vendas a receber</small><b>${money(arV)}</b><span class="s"><span>${arT.length} ${arT.length === 1 ? 'venda' : 'vendas'}</span><span>${ui.vf === 'receber' ? 'Fechar' : 'Ver'}</span></span></button></div>
+    ${ui.vf === 'receber' ? semBusca(() => cxReceberHTML(arT.slice().sort((a, b) => a.ts - b.ts), `<button class="link" data-act="filter" data-k="vf" data-v="todas">Fechar</button>`, '', false)) : `<div class="sec-h"><h2>Vendas · ${list.length}</h2><div class="cx-fseg sec-seg"><button class="chip" data-act="filter" data-k="vg" data-v="cliente" aria-pressed="${porCid}">Clientes</button><button class="chip" data-act="filter" data-k="vg" data-v="lista" aria-pressed="${!porCid}">Lista</button></div><span class="muted num">${money(tot)}</span></div>
     <div class="stack">${(list.length ? (porCid ? agrupaCid : `<div class="en-cid"><b>Todas as vendas</b><span>${list.length} ${list.length === 1 ? 'venda' : 'vendas'} · ${money(tot)}</span></div>` + list.map(vendaItem).join('')) : '') || emptyBox(qv ? 'Nada encontrado para essa busca.' : 'Nenhuma venda com esse filtro.', canWrite && !qv ? '<button class="btn primary" data-act="nova-venda">Lançar venda avulsa</button>' : '')}</div>`}`;
 }
 /* cidade da entrega: do cadastro do cliente ou o último trecho do endereço ("rua · bairro · cidade") */
@@ -6311,7 +6410,7 @@ function comprasGrupo(list, porCid, card) {
   if (!porCid) return cab('Todas as compras', list) + list.map(card).join('');
   const cid = c => String(c.fornecedor || '').trim() || 'Roça';
   const m = new Map(); list.forEach(c => { const k = cid(c); if (!m.has(k)) m.set(k, []); m.get(k).push(c); });
-  return cxGruposLi('kg', [...m.entries()].sort((a, b) => a[0].localeCompare(b[0], 'pt-BR')).map(([k, it]) => [k, it.map(c => ({ valor: Number(c.total) || 0, li: `<div class="li tc-li li-2l" data-act="cx-det" data-col="compras" data-id="${c.id}" tabindex="0"><span class="av out">${ic('cart')}</span><b>Compra${c.forma ? `<span class="hf"> · ${esc(FORMAS_CURTO[c.forma] || FORMAS[c.forma] || c.forma)}</span>` : ''}<span class="hf"> · ${new Date(c.ts).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}</span></b><span class="cx-v"><span class="val">${money(c.total)}</span></span><span class="nm" data-nome="${esc(k)}" data-dt="">${esc(k)}</span></div>` }))]));
+  return cxGruposLi('kg', [...m.entries()].sort((a, b) => a[0].localeCompare(b[0], 'pt-BR')).map(([k, it]) => [k, it.map(c => ({ valor: Number(c.total) || 0, li: `<div class="g-lt"><div class="li tc-li" data-act="cx-det" data-col="compras" data-id="${c.id}" tabindex="0"><span class="rw-side"><span class="tc-ico side">${ic('cart')}</span><b>${esc(k)}</b><small>${fmtDT(c.ts)}</small></span><span style="text-align:right;flex:none"><span class="val" style="display:block">${money(c.total)}</span><small style="display:block;color:var(--accent);font-weight:700">Editar</small></span></div></div><div class="g-ld">${card(c)}</div>` }))]));
 }
 function gCompras() {
   const per = ui.kp === 'custom' ? 'kcustom' : ui.kp;
@@ -6320,15 +6419,11 @@ function gCompras() {
   const apT = aPagar();
   const qk = bnorm(ui.kq.trim()), porCid = ui.kg === 'fornecedor';
   if (qk) { const f = list.filter(c => bnorm([c.fornecedor, c.obs, (c.itens || []).map(i => i.nome).join(' '), FORMAS[c.forma] || c.forma, money(c.total)].filter(Boolean).join(' ')).includes(qk)); list.length = 0; list.push(...f); }
-  return pageHeaderFixo('Compras na roça', '', `<div class="vsel cx-per"><button data-act="vsel" data-v="kp" aria-label="Período das compras: ${kPerLabel()}"><small>Período</small><span><b>${kPerLabel()}</b>${ic('down')}</span></button></div>`) +
-  (ui.kv === 'cpagar' ? '' : buscaBox('cp', 'kq', ui.kq, 'Buscar fornecedor, produto ou valor')) + `<div class="kpis cx-kpis"><button class="kpi" data-act="filter" data-k="kv" data-v="" aria-label="Comprado no período: ${money(tot)}, ${list.length} compras"><small>Comprado no período</small><b>${money(tot)}</b><span class="s"><span>${list.length} ${list.length === 1 ? 'compra' : 'compras'}</span><span>Ver</span></span></button><button class="kpi ${apT.length ? 'alert' : ''} ${ui.kv === 'cpagar' ? 'on' : ''}" data-act="filter" data-k="kv" data-v="${ui.kv === 'cpagar' ? '' : 'cpagar'}" aria-pressed="${ui.kv === 'cpagar'}" aria-label="Compras a pagar, todas em aberto: ${money(apT.reduce((s, c) => s + cFalta(c), 0))}. ${ui.kv === 'cpagar' ? 'Fechar' : 'Ver'}"><small>Compras a pagar</small><b>${money(apT.reduce((s, c) => s + cFalta(c), 0))}</b><span class="s"><span>${apT.length} ${apT.length === 1 ? 'compra' : 'compras'}</span><span>${ui.kv === 'cpagar' ? 'Fechar' : 'Ver'}</span></span></button></div>
-  ${ui.kv === 'cpagar' ? cxPagarHTML(apT.slice().sort((a, b) => a.ts - b.ts), `<button class="link" data-act="filter" data-k="kv" data-v="">Fechar</button>`) : ''}
-  ${ui.kv === 'cpagar' ? '' : `<div class="sec-h"><h2>Compras · ${list.length}</h2><div class="cx-fseg sec-seg"><button class="chip" data-act="filter" data-k="kg" data-v="fornecedor" aria-pressed="${porCid}">Por fornecedor</button><button class="chip" data-act="filter" data-k="kg" data-v="lista" aria-pressed="${!porCid}">Lista</button></div><span class="muted num">${money(list.reduce((s, c) => s + (Number(c.total) || 0), 0))}</span></div>
-  <div class="stack">${comprasGrupo(list, porCid, c => tcard({ act: 'editar-compra', id: c.id, title: c.fornecedor || 'Roça', val: money(c.total),
-    meta: fmtDT(c.ts) + (c.obs ? ' · ' + esc(c.obs) : ''),
-    det: esc((c.itens || []).map(i => `${fmtNum(i.qtd)}× ${i.nome} a ${money(i.custo)}`).join(', ')),
-    pills: `${c.pago ? '<span class="pill p-ok">Pago</span>' : parcV(c) > 0 ? parcPill(c, cFalta(c), 'Parcial') : '<span class="pill p-no">A pagar</span>'}${estPill('compras', c)}${formaPill(c.forma)}`,
-    acts: `${c.pago || !cAberto(c) ? '' : `<button class="btn small green" data-act="compra-paga" data-id="${c.id}" ${W()}>Marcar paga</button>`}${cAberto(c) > 0 ? `<button class="btn small ghost" data-act="estornar" data-col="compras" data-id="${c.id}" ${W()}>Estornar</button>` : ''}${estornos(c).length ? '' : `<button class="btn small ghost" data-act="apagar-compra" data-id="${c.id}" ${W()}>Apagar</button>`}` })) || (S.compras.length ? emptyBox(qk ? 'Nada encontrado para essa busca.' : 'Nenhuma compra neste período.', '') : emptyBox('Nenhuma compra registrada. Cada compra na roça soma no estoque e sai do caixa.', canWrite ? '<button class="btn primary" data-act="nova-compra">Registrar compra</button>' : ''))}</div>`}`;
+  return pageHeaderFixo('Compras na roça' + (ui.kv === 'cpagar' ? ' · A pagar' : ''), '', `<div class="vsel cx-per"><button data-act="vsel" data-v="kp" aria-label="Período das compras: ${kPerLabel()}"><small>Período</small><span><b>${kPerLabel()}</b>${ic('down')}</span></button></div>`) +
+  (ui.kv === 'cpagar' ? buscaBox('cx', 'cxq', ui.cxq, 'Buscar fornecedor') : buscaBox('cp', 'kq', ui.kq, 'Buscar fornecedor, produto ou valor')) + `<div class="kpis cx-kpis"><button class="kpi" data-act="filter" data-k="kv" data-v="" aria-label="Comprado no período: ${money(tot)}, ${list.length} compras"><small>Comprado no período</small><b>${money(tot)}</b><span class="s"><span>${list.length} ${list.length === 1 ? 'compra' : 'compras'}</span><span>Ver</span></span></button><button class="kpi ${apT.length ? 'alert' : ''} ${ui.kv === 'cpagar' ? 'on' : ''}" data-act="filter" data-k="kv" data-v="${ui.kv === 'cpagar' ? '' : 'cpagar'}" aria-pressed="${ui.kv === 'cpagar'}" aria-label="Compras a pagar, todas em aberto: ${money(apT.reduce((s, c) => s + cFalta(c), 0))}. ${ui.kv === 'cpagar' ? 'Fechar' : 'Ver'}"><small>Compras a pagar</small><b>${money(apT.reduce((s, c) => s + cFalta(c), 0))}</b><span class="s"><span>${apT.length} ${apT.length === 1 ? 'compra' : 'compras'}</span><span>${ui.kv === 'cpagar' ? 'Fechar' : 'Ver'}</span></span></button></div>
+  ${ui.kv === 'cpagar' ? semBusca(() => cxPagarHTML(apT.slice().sort((a, b) => a.ts - b.ts), `<button class="link" data-act="filter" data-k="kv" data-v="">Fechar</button>`)) : ''}
+  ${ui.kv === 'cpagar' ? '' : `<div class="sec-h"><h2>Compras · ${list.length}</h2><div class="cx-fseg sec-seg"><button class="chip" data-act="filter" data-k="kg" data-v="fornecedor" aria-pressed="${porCid}">Fornecedores</button><button class="chip" data-act="filter" data-k="kg" data-v="lista" aria-pressed="${!porCid}">Lista</button></div><span class="muted num">${money(list.reduce((s, c) => s + (Number(c.total) || 0), 0))}</span></div>
+  <div class="stack">${comprasGrupo(list, porCid, compraCardT) || (S.compras.length ? emptyBox(qk ? 'Nada encontrado para essa busca.' : 'Nenhuma compra neste período.', '') : emptyBox('Nenhuma compra registrada. Cada compra na roça soma no estoque e sai do caixa.', canWrite ? '<button class="btn primary" data-act="nova-compra">Registrar compra</button>' : ''))}</div>`}`;
 }
 const bnorm = x => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 /* campo de busca padrão do app (igual ao de Clientes e Fornecedores) */
@@ -6384,38 +6479,46 @@ function moveLi(m) {
   return `<div class="li tc-li li-2l" data-act="cx-det" data-col="${m.col}" data-id="${m.id}" ${m.eid ? `data-eid="${m.eid}"` : ''} tabindex="0"><span class="av ${m.k === 'estornos' ? 'est' : m.tipo}">${av}</span><b>${esc(tipo)}${forma ? `<span class="hf"> · ${esc(forma)}</span>` : ''}</b><span class="val ${m.tipo}">${m.tipo === 'in' ? '+' : '−'} ${money(m.valor)}</span><span class="nm" data-nome="${esc(nome)}" data-dt="${nome ? ' · ' : ''}${dd}">${esc(nome)}</span></div>`;
 }
   /* A receber / Compras a pagar / Despesas a pagar: busca por nome, agrupado por pessoa (total de cada um) ou lista simples */
+let CX_SEM_BUSCA = false;
+function semBusca(fn) { CX_SEM_BUSCA = true; try { return fn(); } finally { CX_SEM_BUSCA = false; } }
 function cxContas(tipo, rows, vazio, porCidade = false) {
     const q = bnorm(ui.cxq.trim());
     const rs = rows.filter(r => !q || bnorm(r.nome + ' ' + (r.grp || '')).includes(q));
     const tot = rs.reduce((s, r) => s + r.valor, 0);
     const rec = tipo === 'receber';
-    const bar = `<div class="cx-fbar">${buscaBox('cx', 'cxq', ui.cxq, rec ? 'Buscar cliente' : tipo === 'cpagar' ? 'Buscar fornecedor' : 'Buscar despesa')}
-      <div class="cx-ftot"><span>${rec ? 'Total que me devem' : 'Total que devo'}${q ? ' (busca)' : ''}</span><div class="cx-fseg sec-seg"><button class="chip" data-act="filter" data-k="cxg" data-v="pessoa" aria-pressed="${ui.cxg !== 'lista'}">Por ${porCidade ? 'cidade' : rec ? 'cliente' : tipo === 'cpagar' ? 'fornecedor' : 'despesa'}</button><button class="chip" data-act="filter" data-k="cxg" data-v="lista" aria-pressed="${ui.cxg === 'lista'}">Lista</button></div><b class="num">${money(tot)}</b></div></div>`;
+    const bar = `<div class="cx-fbar">${CX_SEM_BUSCA ? '' : buscaBox('cx', 'cxq', ui.cxq, rec ? 'Buscar cliente' : tipo === 'cpagar' ? 'Buscar fornecedor' : 'Buscar despesa')}
+      <div class="cx-ftot"><span>${rec ? 'A receber' : 'A pagar'}${q ? ' (busca)' : ''}</span><div class="cx-fseg sec-seg"><button class="chip" data-act="filter" data-k="cxg" data-v="pessoa" aria-pressed="${ui.cxg !== 'lista'}">${CX_SEM_BUSCA ? (rec ? 'Clientes' : 'Fornecedores') : (porCidade ? 'Por cidade' : rec ? 'Cliente' : tipo === 'cpagar' ? 'Fornecedor' : 'Despesa')}</button><button class="chip" data-act="filter" data-k="cxg" data-v="lista" aria-pressed="${ui.cxg === 'lista'}">Lista</button></div><b class="num">${money(tot)}</b></div></div>`;
     if (!rs.length) return bar + `<div class="card list"><div class="empty">${q ? 'Nada encontrado para essa busca.' : vazio}</div></div>`;
-    if (ui.cxg === 'lista') return bar + `<div class="card list">${rs.map(r => r.li).join('')}</div>`;
+    if (ui.cxg === 'lista') return bar + (CX_SEM_BUSCA ? `<div class="stack">${rs.map(r => r.gl ? r.gl.slice('<div class="g-ld">'.length, -6) : r.li).join('')}</div>` : `<div class="card list">${rs.map(r => r.li).join('')}</div>`);
     const g = {}; rs.forEach(r => { const k = r.grp || r.nome; (g[k] = g[k] || []).push(r); });
     const nomes = Object.keys(g).sort((a, b) => g[b].reduce((s, r) => s + r.valor, 0) - g[a].reduce((s, r) => s + r.valor, 0));
     return bar + '<div class="card list cx-grps">' + nomes.map(n => {
       const it = g[n], sub = it.reduce((s, r) => s + r.valor, 0), key = tipo + '|' + n, aberto = !!ui.cxo[key] || !!q;
-      return `<div class="cx-grp"><button class="cx-gh" data-act="cx-grp" data-v="${esc(key)}" aria-expanded="${aberto}"><span class="cx-gn"><b>${esc(n)}</b><small>${it.length} ${it.length === 1 ? 'lançamento' : 'lançamentos'}</small></span><b class="num cx-gv">${money(sub)}</b></button>${aberto ? it.map(r => r.li).join('') : ''}</div>`;
+      return `<div class="cx-grp"><button class="cx-gh" data-act="cx-grp" data-v="${esc(key)}" aria-expanded="${aberto}"><span class="cx-gn">${(() => { const ico = tipo === 'receber' ? 'receipt' : tipo === 'cpagar' ? 'cart' : (tipo === 'dpagar' || tipo === 'despesas') ? 'cash' : (tipo === 'vendas' ? 'receipt' : tipo === 'compras' ? 'cart' : ''); return ico ? `<span class="tc-ico gh">${ic(ico)}</span>` : ''; })()}<span class="cx-gtx"><b data-full="${esc(n)}">${esc(n)}</b><small>${it.length} ${it.length === 1 ? 'lançamento' : 'lançamentos'}</small></span></span><b class="num cx-gv">${money(sub)}</b></button>${aberto ? it.map(r => r.gl || r.li).join('') : ''}</div>`;
     }).join('') + '</div>';
   }
 /* grupos (por cliente / fornecedor) no mesmo formato do Fluxo: um card com contorno, grupos que abrem e tracinho entre eles */
 function cxGruposLi(prefixo, entries) {
-  return '<div class="card list cx-grps">' + entries.map(([n, it]) => {
+  return '<div class="card list cx-grps' + (prefixo === 'vg' || prefixo === 'kg' ? ' vc-grps' : '') + '">' + entries.map(([n, it]) => {
     const sub = it.reduce((x, r) => x + r.valor, 0), key = prefixo + '|' + n, aberto = !!ui.cxo[key];
-    return `<div class="cx-grp"><button class="cx-gh" data-act="cx-grp" data-v="${esc(key)}" aria-expanded="${aberto}"><span class="cx-gn"><b>${esc(n)}</b><small>${it.length} ${it.length === 1 ? 'lançamento' : 'lançamentos'}</small></span><b class="num cx-gv">${money(sub)}</b></button>${aberto ? it.map(r => r.li).join('') : ''}</div>`;
+    return `<div class="cx-grp"><button class="cx-gh" data-act="cx-grp" data-v="${esc(key)}" aria-expanded="${aberto}">${(() => { const txt = `<b>${esc(n)}</b><small>${it.length} ${it.length === 1 ? 'lançamento' : 'lançamentos'}</small>`; return (prefixo === 'vg' || prefixo === 'kg') ? `<span class="cx-gn"><span class="tc-ico gh">${ic(prefixo === 'vg' ? 'receipt' : 'cart')}</span><span class="cx-gtx">${txt}</span></span>` : `<span class="cx-gn">${txt}</span>`; })()}<b class="num cx-gv">${money(sub)}</b></button>${aberto ? it.map(r => r.li).join('') : ''}</div>`;
   }).join('') + '</div>';
 }
 /* lista "Compras a pagar" (mesmo card no Caixa e na tela Compras); fechaHTML = botão de fechar */
+function iniciaisNome(n) { const p = String(n).trim().split(/\s+/).filter(Boolean); if (!p.length) return 'A'; const a = p[0][0], b = p.length > 1 ? p[p.length - 1][0] : ''; return (a + b).toUpperCase(); }
 function cxReceberHTML(rec, fechaHTML, banner = '', porCidade = false) {
   return `<div class="sec-h"><h2>A receber · ${rec.length}</h2>${fechaHTML}</div>
     ${banner}
-    ${cxContas('receber', rec.map(v => ({ nome: v.cliente?.nome || 'Cliente avulso', grp: porCidade ? cidadeEntrega(v) : '', valor: vFalta(v), li: `<div class="li tc-li li-2l" data-act="cx-det" data-col="vendas" data-id="${v.id}" tabindex="0"><span class="av">${esc((v.cliente?.nome || 'A')[0])}</span><b>Venda${v.forma ? `<span class="hf"> · ${esc(FORMAS_CURTO[v.forma] || FORMAS[v.forma] || v.forma)}</span>` : ''}<span class="hf"> · ${new Date(v.ts).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}</span></b><span class="cx-v"><span class="val">${money(vFalta(v))}</span><div style="display:flex;align-items:center;gap:6px;margin-top:2px"><button type="button" class="cbr-row-btn" data-act="cobranca-ind" data-id="${v.id}" title="Cobrar no WhatsApp">${ic('chat')} cobrar</button><button class="link" data-act="pago" data-id="${v.id}" data-v="1" ${W()}>marcar recebido</button></div></span><span class="nm" data-nome="${esc(v.cliente?.nome || 'Cliente avulso')}" data-dt="">${esc(v.cliente?.nome || 'Cliente avulso')}</span></div>` })), 'Nada a receber. Todas as vendas estão pagas.', porCidade)}`;
+    ${cxContas('receber', rec.map(v => ({ nome: v.cliente?.nome || 'Cliente avulso', grp: porCidade ? cidadeEntrega(v) : '', valor: vFalta(v), gl: CX_SEM_BUSCA ? `<div class="g-ld">${vendaItem(v)}</div>` : '', li: `<div class="li tc-li li-2l" data-act="cx-det" data-col="vendas" data-id="${v.id}" tabindex="0"><span class="av">${esc(iniciaisNome(v.cliente?.nome || 'A'))}</span><b>Venda${v.forma ? `<span class="hf"> · ${esc(FORMAS_CURTO[v.forma] || FORMAS[v.forma] || v.forma)}</span>` : ''}<span class="hf"> · ${new Date(v.ts).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}</span></b><span class="cx-v"><span class="val">${money(vFalta(v))}</span><div style="display:flex;align-items:center;gap:6px;margin-top:2px"><button type="button" class="cbr-row-btn" data-act="cobranca-ind" data-id="${v.id}" title="Cobrar no WhatsApp">${ic('chat')} cobrar</button><button class="link" data-act="pago" data-id="${v.id}" data-v="1" ${W()}>marcar recebido</button></div></span><span class="nm" data-nome="${esc(v.cliente?.nome || 'Cliente avulso')}" data-dt="">${esc(v.cliente?.nome || 'Cliente avulso')}</span></div>` })), 'Nada a receber. Todas as vendas estão pagas.', porCidade)}`;
 }
+const compraCardT = c => tcard({ act: 'editar-compra', id: c.id, cls: 'has-side', side: `<span class="tc-ico side">${ic('cart')}</span>`, title: c.fornecedor || 'Roça', val: money(c.total),
+    meta: fmtDT(c.ts) + (c.obs ? ' · ' + esc(c.obs) : ''),
+    det: esc((c.itens || []).map(i => `${fmtNum(i.qtd)}× ${i.nome} a ${money(i.custo)}`).join(', ')),
+    pills: `${c.pago ? '<span class="pill p-ok">Pago</span>' : parcV(c) > 0 ? parcPill(c, cFalta(c), 'Parcial') : '<span class="pill p-no">A pagar</span>'}${estPill('compras', c)}${formaPill(c.forma)}`,
+    acts: `${c.pago || !cAberto(c) ? '' : `<button class="btn small green" data-act="compra-paga" data-id="${c.id}" ${W()}>Marcar paga</button>`}${cAberto(c) > 0 ? `<button class="btn small ghost" data-act="estornar" data-col="compras" data-id="${c.id}" ${W()}>Estornar</button>` : ''}${estornos(c).length ? '' : `<button class="btn small ghost" data-act="apagar-compra" data-id="${c.id}" ${W()}>Apagar</button>`}` });
 function cxPagarHTML(pag, fechaHTML) {
   return `<div class="sec-h"><h2>Compras a pagar · ${pag.length}</h2>${fechaHTML}</div>
-    ${cxContas('cpagar', pag.map(c => ({ nome: c.fornecedor || 'Roça', valor: cFalta(c), li: `<div class="li tc-li li-2l" data-act="cx-det" data-col="compras" data-id="${c.id}" tabindex="0"><span class="av out">${ic('cart')}</span><b>Compra${c.forma ? `<span class="hf"> · ${esc(FORMAS_CURTO[c.forma] || FORMAS[c.forma] || c.forma)}</span>` : ''}<span class="hf"> · ${new Date(c.ts).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}</span></b><span class="cx-v"><span class="val">${money(cFalta(c))}</span><button class="link" data-act="compra-paga" data-id="${c.id}" ${W()}>marcar paga</button></span><span class="nm" data-nome="${esc(c.fornecedor || 'Roça')}" data-dt="">${esc(c.fornecedor || 'Roça')}</span></div>` })), 'Nenhuma compra a pagar.')}`;
+    ${cxContas('cpagar', pag.map(c => ({ nome: c.fornecedor || 'Roça', valor: cFalta(c), gl: CX_SEM_BUSCA ? `<div class="g-ld">${compraCardT(c)}</div>` : '', li: `<div class="li tc-li li-2l" data-act="cx-det" data-col="compras" data-id="${c.id}" tabindex="0"><span class="av out">${ic('cart')}</span><b>Compra${c.forma ? `<span class="hf"> · ${esc(FORMAS_CURTO[c.forma] || FORMAS[c.forma] || c.forma)}</span>` : ''}<span class="hf"> · ${new Date(c.ts).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}</span></b><span class="cx-v"><span class="val">${money(cFalta(c))}</span><button class="link" data-act="compra-paga" data-id="${c.id}" ${W()}>marcar paga</button></span><span class="nm" data-nome="${esc(c.fornecedor || 'Roça')}" data-dt="">${esc(c.fornecedor || 'Roça')}</span></div>` })), 'Nenhuma compra a pagar.')}`;
 }
 function gCaixa() {
   const per = ui.cp === 'custom' ? 'ccustom' : ui.cp;
@@ -6428,14 +6531,14 @@ function gCaixa() {
   const recT = rec.reduce((s, v) => s + vFalta(v), 0), pagT = pag.reduce((s, c) => s + cFalta(c), 0), dpagT = dpag.reduce((s, d) => s + restante('despesas', d), 0);
   const filtrado = ui.cfp !== 'todas';
   const sel = [['cfp', 'Forma de pagamento', CFORMAS[ui.cfp]], ['cp', 'Período', cPerLabel()]];
-  const head = pageHeaderFixo('Fluxo de caixa', '', `<div class="vsel cx-sel">${sel.map(([k, l, val]) => `<button data-act="vsel" data-v="${k}" aria-label="${l}: ${val}"><small>${k === 'cfp' ? 'Pagamento' : l}</small><span><b>${val}</b>${ic('down')}</span></button>`).join('')}</div>`);
-  const kpi = (k, label, val, n, cls) => `<button class="kpi ${cls} ${ui.cxv === k ? 'on' : ''}" data-act="filter" data-k="cxv" data-v="${ui.cxv === k ? 'mov' : k}" aria-pressed="${ui.cxv === k}"><small>${label}</small><b>${money(val)}</b><span class="s"><span>${n} ${n === 1 ? 'lançamento' : 'lançamentos'}</span><span>${ui.cxv === k ? 'Fechar' : 'Ver'}</span></span></button>`;
+  const head = pageHeaderFixo('Fluxo de caixa' + ({ receber: ' · A receber', cpagar: ' · Compras a pagar', dpagar: ' · Despesas a pagar', vendas: ' · Vendas', compras: ' · Compras', despesas: ' · Despesas', estornos: ' · Estornos' }[ui.cxv] || ''), '', `<div class="vsel cx-sel">${sel.map(([k, l, val]) => `<button data-act="vsel" data-v="${k}" aria-label="${l}: ${val}"><small>${k === 'cfp' ? 'Pagamento' : l}</small><span><b>${val}</b>${ic('down')}</span></button>`).join('')}</div>`);
+  const kpi = (k, label, val, n, cls) => `<button class="kpi ${cls} ${ui.cxv === k ? 'on' : ''}" data-act="filter" data-k="cxv" data-v="${ui.cxv === k ? 'mov' : k}" aria-pressed="${ui.cxv === k}"><small><span class="tc-ico kp">${ic(k === 'receber' ? 'receipt' : k === 'cpagar' ? 'cart' : 'cash')}</span>${label}</small><b>${money(val)}</b><span class="s"><span>${n} ${n === 1 ? 'lançamento' : 'lançamentos'}</span><span>${ui.cxv === k ? 'Fechar' : 'Ver'}</span></span></button>`;
   const tipoKpi = (k, label) => {
     const base = (k === 'despesas' ? cashMoves(per).concat(despAgendadas(per)) : cashMoves(per)).filter(m => ui.cfp === 'todas' || (ui.cfp === 'sem' ? !m.forma : m.forma === ui.cfp));
     const ms = base.filter(m => m.k === k);
     const tot = ms.reduce((s, m) => s + m.valor, 0);
     const on = ui.cxv === k;
-    return `<button class="kpi ${on ? 'on' : ''}" data-act="filter" data-k="cxv" data-v="${on ? 'mov' : k}" aria-pressed="${on}"><small>${label}</small><b>${money(tot)}</b><span class="s"><span>${ms.length} ${ms.length === 1 ? 'lançamento' : 'lançamentos'}</span><span>${on ? 'Fechar' : 'Ver'}</span></span></button>`;
+    return `<button class="kpi ${on ? 'on' : ''}" data-act="filter" data-k="cxv" data-v="${on ? 'mov' : k}" aria-pressed="${on}"><small><span class="tc-ico kp">${ic(k === 'vendas' ? 'receipt' : k === 'compras' ? 'cart' : k === 'despesas' ? 'cash' : 'undo')}</span>${label}</small><b>${money(tot)}</b><span class="s"><span>${ms.length} ${ms.length === 1 ? 'lançamento' : 'lançamentos'}</span><span>${on ? 'Fechar' : 'Ver'}</span></span></button>`;
   };
   const dtCurta = ts => ts >= startOfDay() ? new Date(ts).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : fmtDT(ts);
   const somaK = (k, tp) => n2(moves.filter(m => m.k === k && m.tipo === tp).reduce((s, m) => s + m.valor, 0));
@@ -6469,7 +6572,7 @@ function gCaixa() {
         </button>
       </div>` : '';
 
-    corpo = cxReceberHTML(rec, `<button class="link" data-act="filter" data-k="cxv" data-v="mov">Ver movimentações</button>`, cbrBanner);
+    corpo = cxReceberHTML(rec, `<button class="link" data-act="filter" data-k="cxv" data-v="mov">Ver movimentações</button>`, '');
   } else if (ui.cxv === 'cpagar') {
     corpo = cxPagarHTML(pag, `<button class="link" data-act="filter" data-k="cxv" data-v="mov">Ver movimentações</button>`);
   } else if (ui.cxv === 'dpagar') {
@@ -6483,17 +6586,18 @@ function gCaixa() {
     ${(() => {
       const vazioTxt = `<div class="card list"><div class="empty">${qm ? 'Nada encontrado para essa busca.' : `Nenhum lançamento de ${CTIPOS[ui.cxv].toLowerCase()} neste período.`}</div></div>`;
       if (ui.cxv === 'estornos') return lst.length ? `<div class="card list">${lst.map(moveLi).join('')}</div>` : vazioTxt;
-      const rotulo = ui.cxv === 'vendas' ? 'cliente' : ui.cxv === 'compras' ? 'fornecedor' : 'despesa';
+      const rotulo = ui.cxv === 'vendas' ? 'Cliente' : ui.cxv === 'compras' ? 'Fornecedor' : 'Despesa';
       const nomeDe = m => { const i = m.desc.indexOf(' · '); return (i >= 0 ? m.desc.slice(i + 3) : m.desc) || 'Sem nome'; };
       const totT = lst.reduce((a, m) => a + (m.tipo === 'in' ? m.valor : m.valor), 0);
-      const bar = `<div class="cx-fbar">${buscaBox('cx', 'cxq', ui.cxq, 'Buscar em ' + CTIPOS[ui.cxv].toLowerCase())}<div class="cx-ftot"><span>Total${qm ? ' (busca)' : ''}</span><div class="cx-fseg sec-seg"><button class="chip" data-act="filter" data-k="cxg" data-v="pessoa" aria-pressed="${ui.cxg !== 'lista'}">Por ${rotulo}</button><button class="chip" data-act="filter" data-k="cxg" data-v="lista" aria-pressed="${ui.cxg === 'lista'}">Lista</button></div><b class="num">${money(n2(totT))}</b></div></div>`;
+      const bar = `<div class="cx-fbar">${buscaBox('cx', 'cxq', ui.cxq, 'Buscar em ' + CTIPOS[ui.cxv].toLowerCase())}<div class="cx-ftot"><span>Total${qm ? ' (busca)' : ''}</span><div class="cx-fseg sec-seg"><button class="chip" data-act="filter" data-k="cxg" data-v="pessoa" aria-pressed="${ui.cxg !== 'lista'}">${rotulo}</button><button class="chip" data-act="filter" data-k="cxg" data-v="lista" aria-pressed="${ui.cxg === 'lista'}">Lista</button></div><b class="num">${money(n2(totT))}</b></div></div>`;
       if (!lst.length) return bar + vazioTxt;
       if (ui.cxg === 'lista') return bar + `<div class="card list">${lst.map(moveLi).join('')}</div>`;
       const g = {}; lst.forEach(m => { (g[nomeDe(m)] = g[nomeDe(m)] || []).push(m); });
       const nomes = Object.keys(g).sort((a, b) => g[b].reduce((x, m) => x + m.valor, 0) - g[a].reduce((x, m) => x + m.valor, 0));
       return bar + '<div class="card list cx-grps">' + nomes.map(n => {
         const it = g[n], sub = it.reduce((x, m) => x + m.valor, 0), key = ui.cxv + '|' + n, aberto = !!ui.cxo[key] || !!qm;
-        return `<div class="cx-grp"><button class="cx-gh" data-act="cx-grp" data-v="${esc(key)}" aria-expanded="${aberto}"><span class="cx-gn"><b>${esc(n)}</b><small>${it.length} ${it.length === 1 ? 'lançamento' : 'lançamentos'}</small></span><b class="num cx-gv">${money(n2(sub))}</b></button>${aberto ? it.map(moveLi).join('') : ''}</div>`;
+        const icoG = ui.cxv === 'vendas' ? 'receipt' : ui.cxv === 'compras' ? 'cart' : 'cash';
+        return `<div class="cx-grp"><button class="cx-gh" data-act="cx-grp" data-v="${esc(key)}" aria-expanded="${aberto}"><span class="cx-gn"><span class="tc-ico gh">${ic(icoG)}</span><span class="cx-gtx"><b data-full="${esc(n)}">${esc(n)}</b><small>${it.length} ${it.length === 1 ? 'lançamento' : 'lançamentos'}</small></span></span><b class="num cx-gv">${money(n2(sub))}</b></button>${aberto ? it.map(moveLi).join('') : ''}</div>`;
       }).join('') + '</div>';
     })()}`;
   } else {
@@ -6926,21 +7030,27 @@ function relPers(l) {
   const cid = norm(l.cidade || ''), pes = norm(l.pessoa || ''), tipo = REL_TIPOS[l.tipo_relatorio] ? l.tipo_relatorio : '';
   const noPer = x => (!de || iso(x.ts) >= de) && (!ate || iso(x.ts) <= ate);
   const cidFor = c => norm((S.fornecedores.find(f => norm(f.nome) === norm(c.fornecedor)) || {}).cidade || '');
-  let head, rows, total, nomeTot = 'Total';
+  let head, rows, total, nomeTot = 'Total', grupos = null, grpNome = '';
   const dt = x => new Date(x.ts).toLocaleDateString('pt-BR');
+  const dth = x => new Date(x.ts).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const agrupa = (arr, nome, val) => { const m = new Map(); arr.forEach(x => { const k = nome(x); const g = m.get(k) || { n: 0, t: 0 }; g.n++; g.t += val(x); m.set(k, g); }); return [...m.entries()].map(([k, g]) => [k, g.n, n2(g.t)]).sort((a, b) => b[2] - a[2]); };
   if (tipo === 'a_receber' || tipo === 'vendas') {
     let arr = tipo === 'a_receber' ? aReceber() : vendasValidas();
     arr = arr.filter(v => noPer(v) && (!cid || norm(cidadeEntrega(v)).includes(cid)) && (!pes || norm(v.cliente?.nome || '').includes(pes))).sort((a, b) => a.ts - b.ts);
     const val = tipo === 'a_receber' ? vFalta : vLiq;
-    head = ['Data', 'Cliente', 'Cidade', 'Itens', tipo === 'a_receber' ? 'Falta receber' : 'Valor'];
-    rows = arr.map(v => [dt(v), v.cliente?.nome || 'Cliente avulso', cidadeEntrega(v), itemsText(v.itens), money(val(v))]);
+    const aRec = tipo === 'a_receber';
+    head = [aRec ? 'Data e hora' : 'Data', 'Cliente', 'Cidade', 'Itens', aRec ? 'Falta receber' : 'Valor'];
+    rows = arr.map(v => [aRec ? dth(v) : dt(v), v.cliente?.nome || 'Cliente avulso', cidadeEntrega(v), itemsText(v.itens), money(val(v))]);
     total = n2(arr.reduce((t, v) => t + val(v), 0));
+    if (aRec) { grupos = agrupa(arr, v => v.cliente?.nome || 'Cliente avulso', val); grpNome = 'cliente'; nomeTot = 'Total que me devem'; }
   } else if (tipo === 'a_pagar' || tipo === 'compras') {
     let arr = (tipo === 'a_pagar' ? aPagar() : S.compras).filter(c => noPer(c) && (!cid || cidFor(c).includes(cid)) && (!pes || norm(c.fornecedor || '').includes(pes))).sort((a, b) => a.ts - b.ts);
     const val = tipo === 'a_pagar' ? cFalta : cAberto;
-    head = ['Data', 'Fornecedor', 'Itens', tipo === 'a_pagar' ? 'Falta pagar' : 'Valor'];
-    rows = arr.map(c => [dt(c), c.fornecedor || 'Roça', itemsText(c.itens), money(val(c))]);
+    const aPag = tipo === 'a_pagar';
+    head = [aPag ? 'Data e hora' : 'Data', 'Fornecedor', 'Itens', aPag ? 'Falta pagar' : 'Valor'];
+    rows = arr.map(c => [aPag ? dth(c) : dt(c), c.fornecedor || 'Roça', itemsText(c.itens), money(val(c))]);
     total = n2(arr.reduce((t, c) => t + val(c), 0));
+    if (aPag) { grupos = agrupa(arr, c => c.fornecedor || 'Roça', val); grpNome = 'fornecedor'; nomeTot = 'Total que devo'; }
   } else if (tipo === 'despesas_a_pagar' || tipo === 'despesas') {
     let arr = (tipo === 'despesas' ? S.despesas : despAPagar()).filter(d => noPer(d) && (!pes || norm(d.descricao || '').includes(pes))).sort((a, b) => a.ts - b.ts);
     const val = tipo === 'despesas' ? d => valOrig('despesas', d) : d => restante('despesas', d);
@@ -6951,9 +7061,10 @@ function relPers(l) {
   const f = x => x.split('-').reverse().join('/');
   const filtros = [cid && ('cidade ' + l.cidade), pes && ('"' + l.pessoa + '"'), de && ('de ' + f(de) + (ate && ate !== de ? ' a ' + f(ate) : ''))].filter(Boolean);
   const titulo = REL_TIPOS[tipo] + (filtros.length ? ' · ' + filtros.join(' · ') : '');
-  const texto = '🍓 *Morangos Made in Roça*\n*' + titulo + '*\n' + (rows.length ? rows.map(r => '• ' + r.slice(1).join(' · ')).join('\n') : 'Nada encontrado.') + '\n\n*' + nomeTot + ': ' + money(total) + '* (' + rows.length + ' ' + (rows.length === 1 ? 'registro' : 'registros') + ')';
-  const falado = titulo + ': ' + rows.length + ' ' + (rows.length === 1 ? 'registro' : 'registros') + ', total ' + money(total) + '. ' + rows.map(r => r[1] + ' ' + r[r.length - 1]).join('; ');
-  return { tipo, titulo, head, rows, total, texto, falado, nome: 'relatorio-' + tipo.replace(/_/g, '-') + (cid ? '-' + cid.replace(/\W+/g, '-') : '') + '.pdf' };
+  const texto = '🍓 *Morangos Made in Roça*\n*' + titulo + '*\n' + (rows.length ? rows.map(r => '• ' + (grupos ? r : r.slice(1)).join(' · ')).join('\n') : 'Nada encontrado.') + '\n\n*' + nomeTot + ': ' + money(total) + '* (' + rows.length + ' ' + (rows.length === 1 ? 'registro' : 'registros') + ')'
+    + (grupos && grupos.length ? '\n\n*Por ' + grpNome + '*\n' + grupos.map(g => '• ' + g[0] + ' · ' + g[1] + (g[1] === 1 ? ' lançamento' : ' lançamentos') + ' · ' + money(g[2])).join('\n') : '');
+  const falado = titulo + ': ' + rows.length + ' ' + (rows.length === 1 ? 'registro' : 'registros') + ', total ' + money(total) + '. ' + rows.map(r => r[1] + ' ' + r[r.length - 1]).join('; ') + (grupos && grupos.length ? '. Por ' + grpNome + ': ' + grupos.map(g => g[0] + ' ' + money(g[2])).join('; ') : '');
+  return { tipo, titulo, head, rows, total, grupos, grpNome, texto, falado, nome: 'relatorio-' + tipo.replace(/_/g, '-') + (cid ? '-' + cid.replace(/\W+/g, '-') : '') + '.pdf' };
 }
 async function relPersPDF(R) {
   try { await relPdfLib(); const { jsPDF } = window.jspdf, doc = new jsPDF({ unit: 'pt', format: 'a4' });
@@ -6963,6 +7074,8 @@ async function relPersPDF(R) {
     doc.setFontSize(9); doc.setTextColor(90); doc.text(L('Gerado em ' + new Date().toLocaleString('pt-BR')), 40, 82);
     if (R.rows.length) doc.autoTable({ startY: 94, head: [R.head.map(L)], body: R.rows.map(r => r.map(L)), foot: [[...R.head.slice(0, -1).map((_, i) => i === 0 ? 'Total' : ''), money(R.total)].map(L)], styles: { fontSize: 8.5, cellPadding: 3 }, headStyles: { fillColor: [196, 20, 27] }, footStyles: { fillColor: [240, 240, 240], textColor: 20 }, margin: { left: 40, right: 40 } });
     else doc.text('Nada encontrado com esses filtros.', 40, 106);
+    if (R.rows.length && R.grupos && R.grupos.length) { const y0 = (doc.lastAutoTable ? doc.lastAutoTable.finalY : 106) + 22; doc.setFontSize(12); doc.setTextColor(30); doc.text(L('Total por ' + R.grpNome), 40, y0);
+      doc.autoTable({ startY: y0 + 8, head: [[L(R.grpNome === 'cliente' ? 'Cliente' : 'Fornecedor'), 'Lancamentos', R.tipo === 'a_receber' ? 'Falta receber' : 'Falta pagar']], body: R.grupos.map(g => [L(g[0]), String(g[1]), L(money(g[2]))]), foot: [['Total', String(R.rows.length), L(money(R.total))]], styles: { fontSize: 8.5, cellPadding: 3 }, headStyles: { fillColor: [196, 20, 27] }, footStyles: { fillColor: [240, 240, 240], textColor: 20 }, margin: { left: 40, right: 40 } }); }
     return doc.output('blob'); } catch { return null; }
 }
 /* resumo por WhatsApp pela IA: vai para Relatórios e abre o WhatsApp no número salvo (igual Exportar → Resumo no WhatsApp); se o celular bloquear a abertura, aparece o botão */
@@ -7023,7 +7136,7 @@ async function relArquivo(k) {
 /* Todo envio para o WhatsApp usa o mesmo caminho: abre a conversa com o número salvo em Configurações → WhatsApp do relatório. */
 /* mesmo envio de Relatórios → Exportar → Resumo no WhatsApp (precisa de um toque do dono para o celular abrir direto) */
 const relWaAbre = texto => !!window.open(relWaUrl(texto), '_blank');
-function relWaUrl(texto) { return 'https://wa.me/' + ls.get('mmr-wa-numero', '') + '?text=' + encodeURIComponent(texto); }
+function relWaUrl(texto) { return 'whatsapp://send?phone=' + ls.get('mmr-wa-numero', '') + '&text=' + encodeURIComponent(texto); }
 /* Compartilhar (PDF/Excel/CSV): abre a lista de compartilhamento do celular com o arquivo; a pessoa escolhe WhatsApp (ou outro app) e o contato. Sem isso, só baixa. */
 const _relWa = {};
 const relWaChave = k => k + '|' + ui.rp + '|' + (ui.rDe || '') + '|' + (ui.rAte || '');
@@ -10031,7 +10144,7 @@ const IA_ACOES_TXT = `AÇÕES NO APP (valem para texto, arquivo ou voz):
 - Rotas de entrega: use acao=rota com operacao_rota. "coloca o João na rota" = colocar; "tira da rota" = tirar; "marca como entregue" = entregue; "marca como a entregar" = a_entregar; "coloca todos na rota" / "tira todos" = colocar_todos / tirar_todos (cidades[0] para uma cidade só); "sobe o João uma posição", "coloca o João em primeiro" = mover (direcao, passos ou posicao); "abre o mapa da rota", "abre rota de hoje", "abre rotas de hoje" = abrir_painel (nunca abrir_tela para isso); "otimiza a rota" = otimizar; "abre no Maps", "abre no Google Maps", "abre o Google Maps" = abrir_maps (abre a rota no aplicativo, sem abrir o painel); "muda a partida para ..." = definir_partida com endereco ou CEP. A rota atual e os pedidos a entregar estão nos DADOS DO APP.
 - Na janela de Transmissão ou Cobrança, use acao=selecao_envio: "todos", "ninguém", marcar ou desmarcar por cidade e/ou nomes. Na Cobrança todos já vêm marcados.
 - Configurações: "abra configurações, assistente de voz" (ou qualquer item: aparência, notificações, categorias, rotas, período padrão...) = acao=abrir_config com submenu, num só pedido. Só "abra configurações" = abrir_tela config.
-- Relatório SÓ do que ele pedir ("contas a receber de Piedade em PDF", "resumo no WhatsApp das contas a pagar", "vendas dos últimos 10 dias", "vendas do dia 12"): acao=relatorio com tipo_relatorio (a_receber, a_pagar, despesas_a_pagar, vendas, compras, despesas), cidade, pessoa, ultimos_dias ou de/ate, operacao_relatorio exportar e formato pdf ou whatsapp (resumo em texto), ou resumir para falar. Qualquer cidade cadastrada vale.
+- Relatório SÓ do que ele pedir ("contas a receber de Piedade em PDF", "resumo no WhatsApp das contas a pagar", "vendas dos últimos 10 dias", "vendas do dia 12"): acao=relatorio com tipo_relatorio (a_receber, a_pagar, despesas_a_pagar, vendas, compras, despesas), cidade, pessoa, ultimos_dias ou de/ate, operacao_relatorio exportar e formato pdf ou whatsapp (resumo em texto), ou resumir para falar. Qualquer cidade cadastrada vale. "Vendas a receber" ou "contas a receber" = tipo a_receber; "compras a pagar" ou "contas a pagar" = tipo a_pagar. Esses dois relatórios trazem cada lançamento com dia, hora e nome, o total e, embaixo, o total por cliente (a receber) ou por fornecedor (a pagar).
 - Relatórios: "abre o relatório de 7 dias", "exporta o relatório em PDF/Excel/CSV", "compartilha o relatório em PDF" / "manda o relatório por WhatsApp" (formato pdf_compartilhar/excel_compartilhar/csv_compartilhar = abre o compartilhar do celular com o arquivo, o dono escolhe o WhatsApp; faça direto sem perguntar nada, sem formato dito use pdf_compartilhar, sem período o atual; whatsapp = só o resumo em texto, enviado direto ao número salvo — use whatsapp só quando ele pedir o resumo/texto) (período do pedido ou o atual), "me diz o relatório de hoje" = acao=relatorio com operacao_relatorio (abrir, exportar ou resumir), periodo ou de/ate e formato. Resumir diz os números do período.`;
 const IA_TELAS = { inicio: 'Início', vendas: 'Vendas', entregas: 'Entregas', caixa: 'Caixa', relatorios: 'Relatórios', conversas: 'Chat', estoque: 'Estoque', compras: 'Compras na roça', noticias: 'Notícias', clientes: 'Clientes', fornecedores: 'Fornecedores', config: 'Configurações', notificacoes: 'Notificações', ajuda: 'Ajuda' };
 const IA_STATUS = { recebido: 'pedido recebido', separado: 'separado', em_rota: 'na rota', entregue: 'entregue' };
@@ -10536,9 +10649,11 @@ function modalIA(iniArq = [], autoLer = false, ctx = '') {
         for (const file of arquivos) { const r = await iaLerArquivo(file); if (r.img) imgs.push(r); else if (r.pdf) pdfs.push(r); else partes.push(r.texto); }
         const texto = (ctx && (partes.length || imgs.length || pdfs.length) ? ctx + '\n\n' : '') + partes.join('\n\n'); if (!texto.trim() && !pdfs.length && !imgs.length) throw new Error('Escreva um texto, dite por voz, envie um arquivo ou tire uma foto.');
         if (texto.length > IA_MAX_TXT) throw new Error('Conteúdo grande demais (' + texto.length + ' caracteres; máximo ' + IA_MAX_TXT + '). Envie em partes.');
-        const r = await iaChamar(texto, pdfs, imgs, null, 'ia');
+        const curto = !pdfs.length && !imgs.length && texto.length <= 700;
+        const r = await iaChamar(texto, pdfs, imgs, curto ? { sistema: vozSistema(), ferramenta: vozFerramenta(), hist: [] } : null, 'ia');
         lista = r.lanc.map(iaPrepara); iaAplicaFracao(texto, r.lanc, lista); iaAplicaEntrega(texto, r.lanc, lista); lista.forEach((o, i) => { o.falta = o.problemas.length ? [] : iaFalta(r.lanc[i], o); }); await Promise.all(lista.filter(o => !o.problemas.length).map(iaCompletaCep));
-        res.innerHTML = (lista.length ? `<div class="nt-prefs">${lista.map(iaCard).join('')}</div><small class="muted">Confira. Desligue o que não quiser lançar.</small>` : '<div class="note">A IA não achou nenhum lançamento nesse conteúdo.</div>')
+        const soAcao = lista.length === 0 || lista.every(o => o.tipo === 'acao');
+        res.innerHTML = (curto && soAcao && r.fala && r.fala.trim() ? `<div class="note" style="margin-bottom:8px"><b>Resposta:</b> ${esc(r.fala.trim())}</div>` : '') + (lista.length ? `<div class="nt-prefs">${lista.map(iaCard).join('')}</div><small class="muted">Confira. Desligue o que não quiser lançar.</small>` : (curto && r.fala && r.fala.trim() ? '' : '<div class="note">A IA não achou nenhum lançamento nesse conteúdo.</div>'))
           + (r.sobra.length ? `<div class="note" style="margin-top:8px"><b>Não entendi:</b><br>${r.sobra.map(esc).join('<br>')}</div>` : '');
         atualiza();
       } catch (e) { res.innerHTML = `<div class="note">${esc(e.message || 'Não deu certo. Tente de novo.')}</div>`; }
@@ -10826,6 +10941,8 @@ O que fazer:
 - Quem me deve, para quem devo, despesas a pagar: SEMPRE diga primeiro o valor total. Se ele pedir só os principais, os maiores devedores ou os principais credores, diga o total e os 5 maiores. Em qualquer outro pedido (relatório, lista, "quem me deve", "para quem eu devo"), diga o total e depois a lista COMPLETA, TODOS os nomes com o valor de cada um, do maior para o menor, sem cortar nem resumir, não importa quantos sejam (use só os DADOS DO APP). Abra também a tela com acao=abrir_filtro.
 - Outras perguntas sobre números (vendas, lucro, saldo, estoque): responda em "fala" usando SÓ os DADOS DO APP, sempre com o total e os 5 maiores itens no máximo; se houver mais, diga que abriu a tela com a lista completa e use acao=abrir_filtro. Pedido de relatório ou lista de outro tipo (por exemplo "vendas de ontem"): use acao=abrir_filtro com tela, periodo e visao_caixa, e diga em "fala" o total.
 - A fala vem de reconhecimento de voz e pode ter erros: interprete com bom senso usando os nomes cadastrados. "Sem" e "cem" soam igual: depois de comprei, comprou, vendi, vendeu, levou, pegou ou numa quantidade, "sem caixas", "sem bandejas" ou "sem quilos" quer dizer CEM (100), não ausência. Ex.: "comprei sem caixas de morango" = 100 caixas. "Sem" só significa falta quando o dono fala de estoque ou de não ter algo ("estou sem caixas").
+- Reconhecimento de voz erra palavras: "pics", "pique" e "pix" são Pix.
+- Se ele disser porcentagem, metade ou fração já paga ("paguei 50%"), preencha fracao_paga (0.5) e pago=false. O app soma os itens sozinho: só preencha "valor" se ele der um total geral sem preço dos itens.
 - Nunca invente valores, quantidades, datas ou nomes. Se faltar algo essencial, deixe lancamentos vazio e pergunte em "fala".
 - Se não for sobre o app, diga em uma frase que você cuida só do aplicativo.
 - "X comprou/levou" = venda para X. "Comprei de Y" = compra do fornecedor Y. Gasto com combustível, embalagem etc. = despesa.
@@ -11738,8 +11855,16 @@ document.addEventListener('click', async e => {
     case 'menu-tgl': { let l = menuNaBarra(); l = l.includes(v) ? l.filter(k => k !== v) : [...l, v]; if (l.length) { ls.set('mmr-menu', l); menuCfgAtualiza(); } else render(); break; }
     case 'menu-reset': ls.set('mmr-menu', MENU_PADRAO); menuCfgAtualiza(); break;
     case 'look-reset': look = Object.assign({}, LOOK_DEF); ls.set('mmr-look', look); applyTheme(); render(); break;
-    case 'filter': ui[t.dataset.k] = v; if (t.dataset.k === 'cxv') ui.cxq = ''; render(); break;
-    case 'cx-grp': ui.cxo[v] = !ui.cxo[v]; render(); break;
+    case 'filter': ui[t.dataset.k] = v; if (t.dataset.k === 'cxv') { ui.cxq = ''; Object.keys(ui.cxo || {}).forEach(k => { ui.cxo[k] = false; }); } render(); if (t.dataset.k === 'vf' || t.dataset.k === 'kv') { window.scrollTo(0, 0); requestAnimationFrame(() => window.scrollTo(0, 0)); } break;
+    case 'cx-grp': { const ab = !ui.cxo[v]; const pre = String(v).split('|')[0];
+      if (ab) Object.keys(ui.cxo).forEach(k => { ui.cxo[k] = false; });
+      ui.cxo[v] = ab; render();
+      if (ab) requestAnimationFrame(() => {
+        const el = [...document.querySelectorAll('.cx-grp .cx-gh')].find(b => b.getAttribute('data-v') === v);
+        let off = 0; document.querySelectorAll('*').forEach(x => { const cs = getComputedStyle(x); if ((cs.position === 'sticky' || cs.position === 'fixed') && x.getBoundingClientRect().top <= 5) { const bt = x.getBoundingClientRect().bottom; if (bt < 320 && bt > off) off = bt; } });
+        if (el) window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top - off - 12, behavior: 'auto' });
+      });
+      break; }
     case 'rel-exportar': ui.sheet = { type: 'rexp' }; render(); relPdfLib().catch(() => {}); relWaPreparaTodos(); break;
     case 'rel-exp-modo': ui.sheet = { type: 'rexp', modo: v }; render(); break;
     case 'relzap-abrir': ui.sheet = null; render(); relWaAbre(_relZap); break;
@@ -11772,7 +11897,7 @@ document.addEventListener('click', async e => {
     case 'excluir-estorno': excluirEstorno(t.dataset.col, id, t.dataset.eid); break;
     case 'estornar': if ($modal.innerHTML) closeModal(); modalEstorno(t.dataset.col, id); break;
     case 'escolher-estorno': { ui.sheet = null; render(); if (!canWrite) { toast('Modo leitura: não dá para estornar.'); break; } ui.vt = 'todas'; ui.vf = 'todas'; ui.vp = '30d'; go('vendas'); toast('Toque em Estornar na venda que quer devolver.'); break; }
-    case 'cx-ver': ui.sheet = null; ui.cxv = v; render(); window.scrollTo(0, 0); break;
+    case 'cx-ver': ui.sheet = null; ui.cxv = v; Object.keys(ui.cxo || {}).forEach(k => { ui.cxo[k] = false; }); render(); window.scrollTo(0, 0); break;
     case 'cx-limpar': ui.ct = 'tudo'; ui.cfp = 'todas'; render(); break;
     case 'cancelar': { const vd = S.vendas.find(x => x.id === id); if (vd && (vd.pago || parcV(vd) > 0)) { if ($modal.innerHTML) closeModal(); modalEstorno('vendas', id, { cancelar: true }); break; } const volta = (vd?.itens || []).map(i => ({ produtoId: i.produtoId, qtd: n2(i.qtd - estQtd(vd, i.produtoId, true)) })).filter(i => i.qtd > 0); const naRota = vd?.status === 'em_rota'; modalConfirm(`Cancelar a venda de <b>${esc(vd?.cliente?.nome || 'cliente avulso')}</b>? Os itens voltam para o estoque${naRota ? ' e a rota de entrega é refeita sem esta parada' : ''}.`, 'Cancelar venda', () => safe(async () => { await patch('vendas', id, { status: 'cancelado', pago: false, pagoTs: null, clienteInformouPix: false, ordemRota: null }); await adjustStock(volta, 1); if (naRota) rtSemParada(id); }, naRota ? 'Venda cancelada. Rota refeita sem esta entrega.' : 'Venda cancelada.')); break; }
     case 'apagar': { const r0 = S[t.dataset.col]?.find(x => x.id === id); if (r0 && estornos(r0).length) { toast('Este lançamento tem estorno e fica no histórico. Não dá para apagar.'); break; } } modalConfirm('Apagar este registro? Isso não pode ser desfeito.', 'Apagar', () => safe(() => del(t.dataset.col, id), 'Apagado.')); break;
@@ -11955,10 +12080,49 @@ window.addEventListener('keydown',function(e){if(document.body.dataset.light!=='
 </script><script>(function(){var root=document.body,obs;
 function abrev(n){var p=String(n||'').trim().split(/\s+/);if(p.length<3)return n;var lig=/^(d[aeo]s?|e)$/i;return [p[0]].concat(p.slice(1,-1).map(function(w){return lig.test(w)?w:w[0].toUpperCase()+'.';}),[p[p.length-1]]).join(' ');}
 function place(){var lt=document.body.dataset.light==='1';document.querySelectorAll('.cx-corpo').forEach(function(w){var a=w.dataset.anchor==='saldo'?document.querySelector('.cx-hero'):document.querySelector('.kpis.cx-kpis .kpi.on');if(!a)return;if(!lt&&w.dataset.anchor!=='saldo'){var dp=w.style.display;w.style.display='none';var t=a.offsetTop,n=a.nextElementSibling,l=a;while(n){if(n===w){n=n.nextElementSibling;continue}if(n.classList.contains('kpi')&&n.offsetTop===t)l=n;else break;n=n.nextElementSibling}w.style.display=dp;a=l}if(a.nextElementSibling===w)return;a.parentNode.insertBefore(w,a.nextSibling);});}
-function fit(){document.querySelectorAll('.lt[data-light="1"] .tc-t[data-full]').forEach(function(el){var f=el.dataset.full;el.textContent=f;if(el.scrollWidth>el.clientWidth+1){el.textContent=abrev(f);}});}
-var want=0;window.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.cx-kpis button.kpi,[data-act^="go-caixa"],.cx-hero')){want=1;setTimeout(function(){want=0},1500)}},true);function foco(){if(!want)return;var on=document.querySelector('.cx-kpis .kpi.on')||(document.querySelector('.cx-corpo[data-anchor=saldo]')&&document.querySelector('.cx-hero'));if(!on)return;want=0;var hb=document.querySelector('.lt-headbox'),t=hb?hb.getBoundingClientRect().bottom:0;window.scrollBy(0,on.getBoundingClientRect().top-t-10)}
+function fit(){document.querySelectorAll('.tc-t[data-full],.cx-gtx>b[data-full]').forEach(function(el){if(!el.offsetParent)return;var f=el.dataset.full,st=el.style,imp=function(k,v){st.setProperty(k,v,'important');};imp('white-space','nowrap');imp('display','block');imp('overflow','hidden');imp('-webkit-line-clamp','unset');imp('text-overflow','clip');var pcs=el.parentElement?getComputedStyle(el.parentElement):null;if(pcs&&pcs.display.indexOf('flex')>=0&&pcs.flexDirection.indexOf('column')<0){imp('flex','1 1 0');imp('min-width','0');imp('width','0');}el.textContent=f;if(el.scrollWidth<=el.clientWidth+1)return;var p=String(f).trim().split(/\s+/),lig=/^(d[aeo]s?|e)$/i;for(var k=1;k<p.length-1&&el.scrollWidth>el.clientWidth+1;k++){if(lig.test(p[k]))continue;p[k]=p[k][0].toUpperCase()+'.';el.textContent=p.join(' ');}if(el.scrollWidth>el.clientWidth+1)imp('text-overflow','ellipsis');});}
+var want=0;window.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.cx-kpis button.kpi,[data-act^="go-caixa"],.cx-hero')){want=1;setTimeout(function(){want=0},1500)}},true);function foco(){if(!want)return;var on=document.querySelector('.cx-kpis .kpi.on')||(document.querySelector('.cx-corpo[data-anchor=saldo]')&&document.querySelector('.cx-hero'));if(!on)return;want=0;if(!document.querySelector('.cx-hero'))return;var hb=document.querySelector('.lt-headbox'),t=hb?hb.getBoundingClientRect().bottom:0;window.scrollBy(0,on.getBoundingClientRect().top-t-2)}
 function run(){if(!obs)return;obs.disconnect();fit();place();foco();obs.takeRecords();obs.observe(root,{childList:true,subtree:true});}
 obs=new MutationObserver(function(){requestAnimationFrame(run);});
 obs.observe(root,{childList:true,subtree:true});
-window.addEventListener('resize',function(){requestAnimationFrame(run);});
-})();</script></html>
+window.addEventListener('resize',function(){requestAnimationFrame(run);});window.addEventListener('load',function(){requestAnimationFrame(run);});window.addEventListener('pageshow',function(){requestAnimationFrame(run);});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){requestAnimationFrame(run);});
+})();</script><script id="bs-clear-js">
+(function(){
+  var ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  function inp(lab){ return lab.querySelector('input[type=search]'); }
+  function sync(lab){ var i=inp(lab); if(i) lab.classList.toggle('has-v', !!i.value); }
+  function addBtn(lab){
+    if(!inp(lab)) return;
+    if(!lab.querySelector('.bs-clear')){
+      var b=document.createElement('button');
+      b.type='button'; b.className='bs-clear'; b.setAttribute('aria-label','Limpar busca'); b.title='Limpar busca';
+      b.innerHTML=ICON; lab.appendChild(b);
+    }
+    sync(lab);
+  }
+  function scan(root){ if(!root.querySelectorAll) return; root.querySelectorAll('label.bs-search').forEach(addBtn); }
+  scan(document);
+  new MutationObserver(function(ms){
+    ms.forEach(function(m){ m.addedNodes.forEach(function(n){
+      if(n.nodeType!==1) return;
+      if(n.matches && n.matches('label.bs-search')) addBtn(n);
+      scan(n);
+    }); });
+  }).observe(document.body,{childList:true,subtree:true});
+  document.addEventListener('input', function(e){
+    var lab=e.target && e.target.closest && e.target.closest('label.bs-search');
+    if(lab) sync(lab);
+  }, true);
+  document.addEventListener('click', function(e){
+    var b=e.target && e.target.closest && e.target.closest('.bs-clear');
+    if(!b) return;
+    e.preventDefault(); e.stopPropagation();
+    var lab=b.closest('label.bs-search'), i=lab && inp(lab);
+    if(!i) return;
+    i.value='';
+    i.dispatchEvent(new Event('input',{bubbles:true}));
+    i.focus();
+  }, true);
+})();
+</script>
+</html>
