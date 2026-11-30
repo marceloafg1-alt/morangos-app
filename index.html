@@ -108,7 +108,7 @@ html body.lt.lt.lt .app .cx-fbar~.card.list .li+.li,html body.lt.lt.lt .app .cx-
 html body.lt.lt.lt .app .cx-fbar~.cx-grps .cx-grp>.cx-gh+.li{border-top:1px solid color-mix(in srgb,var(--accent) 28%,transparent)!important}
 html body.lt.lt.lt .app .cx-fbar~.cx-grps.cx-grps>.cx-grp.cx-grp{border:0!important;box-shadow:none!important;border-radius:0!important;background:transparent!important;margin:0!important;padding:0!important}
 /* grupos por cliente/fornecedor em Vendas e Compras: mesmo card do Fluxo */
-html body.lt.lt.lt .app>.stack>.cx-grps.cx-grps,html body.lt.lt.lt .app>.cx-grps.cx-grps{background:var(--card,var(--surface,#fff));border:2px solid var(--accent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)!important;border-radius:14px!important;padding:0!important;overflow:hidden;box-sizing:border-box}
+html body.lt.lt.lt .app>.stack>.cx-grps.cx-grps,html body.lt.lt.lt .app>.cx-grps.cx-grps{background:var(--card,var(--surface,#fff));border:2px solid var(--accent)!important;box-shadow:none!important;border-radius:14px!important;padding:0!important;overflow:hidden;box-sizing:border-box}
 html body.lt.lt.lt .app .stack>.cx-grps.cx-grps>.cx-grp.cx-grp{border:0!important;box-shadow:none!important;border-radius:0!important;background:transparent!important;margin:0!important;padding:0!important}
 html body.lt.lt.lt .app .stack>.cx-grps.cx-grps>.cx-grp.cx-grp+.cx-grp.cx-grp{border-top:2px solid var(--accent)!important}
 html body.lt.lt.lt .app .stack>.cx-grps .cx-grp>.cx-gh+.li{border-top:1px solid color-mix(in srgb,var(--accent) 28%,transparent)!important}
@@ -176,7 +176,7 @@ html body.lt.lt .li.li-2l[data-col="vendas"]:has(>.cx-v){align-items:center!impo
 /* Vendas/Compras agrupadas: um card único por cliente/fornecedor, com os lançamentos dentro */
 html body.lt.lt.lt .app .card.list.vc-grps.vc-grps{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;overflow:visible!important;display:flex!important;flex-direction:column!important;gap:6px!important}
 html body.lt.lt.lt .app .card.list.vc-grps.vc-grps>.cx-grp.cx-grp+.cx-grp.cx-grp{border-top:1px solid var(--line)!important}
-html body.lt.lt.lt .app .card.list.vc-grps.vc-grps>.cx-grp.cx-grp:has(>.cx-gh[aria-expanded="true"]){border:2px solid var(--accent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)!important}
+html body.lt.lt.lt .app .card.list.vc-grps.vc-grps>.cx-grp.cx-grp:has(>.cx-gh[aria-expanded="true"]){border:2px solid var(--accent)!important;box-shadow:none!important}
 html body.lt.lt.lt .app .card.list.vc-grps.vc-grps .cx-grp.cx-grp>.cx-gh[aria-expanded="true"]+.li.li{border-top:1px solid var(--accent)!important}
 html body.lt.lt.lt .app .card.list.vc-grps.vc-grps .cx-grp.cx-grp>.cx-gh+.g-lt+.g-ld .item.tc{border-top:0!important}
 html body.lt.lt.lt .app .card.list.vc-grps.vc-grps .cx-grp.cx-grp>.cx-gh[aria-expanded="true"]+.g-lt+.g-ld .item.tc{border-top:1px solid var(--accent)!important}
@@ -224,11 +224,11 @@ html body.lt.lt.lt .app .card.list.cx-grps.cx-grps:not(.vc-grps)>.cx-grp.cx-grp{
 html body.lt.lt.lt .app .card.list.cx-grps.cx-grps:not(.vc-grps)>.cx-grp.cx-grp+.cx-grp.cx-grp{border-top:1px solid var(--line)!important}
 html body.lt.lt.lt .app:has(.cx-kpis .kpi.on) .card.list.cx-grps.cx-grps:not(.vc-grps)>.cx-grp.cx-grp+.cx-grp.cx-grp{border-top:1px solid var(--line)!important;margin-top:0!important}
 html body.lt.lt.lt .app:has(.cx-kpis .kpi.on) .card.list.cx-grps.cx-grps:not(.vc-grps){display:flex!important;gap:6px!important;border:0!important;background:transparent!important}
-html body.lt.lt.lt .app .card.list.cx-grps.cx-grps:not(.vc-grps)>.cx-grp.cx-grp:has(>.cx-gh[aria-expanded="true"]){border:2px solid var(--accent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)!important}
+html body.lt.lt.lt .app .card.list.cx-grps.cx-grps:not(.vc-grps)>.cx-grp.cx-grp:has(>.cx-gh[aria-expanded="true"]){border:2px solid var(--accent)!important;box-shadow:none!important}
 html body.lt.lt.lt .app:has(.cx-kpis .kpi.on) :is(.cx-corpo,.cx-det) .card.list.cx-grps.cx-grps:not(.vc-grps){border:0!important;box-shadow:none!important;background:transparent!important;border-radius:0!important;padding:0!important;overflow:visible!important;display:flex!important;flex-direction:column!important;gap:6px!important;margin-top:-14px!important}
 html body.lt.lt.lt .app:has(.cx-kpis .kpi.on) :is(.cx-corpo,.cx-det) .card.list.cx-grps.cx-grps:not(.vc-grps)>.cx-grp.cx-grp{background:var(--surface)!important;border:1px solid var(--line)!important;box-shadow:var(--card-shadow)!important;border-radius:16px!important;overflow:hidden!important;margin:0!important;padding:0!important;width:100%!important;box-sizing:border-box!important;min-width:0!important}
 html body.lt.lt.lt .app:has(.cx-kpis .kpi.on) :is(.cx-corpo,.cx-det) .card.list.cx-grps.cx-grps:not(.vc-grps)>.cx-grp.cx-grp+.cx-grp.cx-grp{border-top:1px solid var(--line)!important}
-html body.lt.lt.lt .app:has(.cx-kpis .kpi.on) :is(.cx-corpo,.cx-det) .card.list.cx-grps.cx-grps:not(.vc-grps)>.cx-grp.cx-grp:has(>.cx-gh[aria-expanded="true"]){border:2px solid var(--accent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)!important}
+html body.lt.lt.lt .app:has(.cx-kpis .kpi.on) :is(.cx-corpo,.cx-det) .card.list.cx-grps.cx-grps:not(.vc-grps)>.cx-grp.cx-grp:has(>.cx-gh[aria-expanded="true"]){border:2px solid var(--accent)!important;box-shadow:none!important}
 /* ícone de venda/compra/despesa nos cards do Fluxo de caixa */
 .tc-ico.kp{width:24px;height:24px;border-radius:8px;margin:0 6px 0 0;vertical-align:middle;display:inline-flex}
 .tc-ico.kp svg{width:13px;height:13px}
@@ -313,8 +313,8 @@ html body.lt .cx-det .cx-ftot .chip{border-radius:7px!important}
 .lt[data-light="1"] .item.tc.exp .acts button.btn.btn.btn:first-child{padding-left:0!important}
 .lt[data-light="1"] .item.tc.exp .acts button.btn.btn.btn{padding:6px 10px!important}
 .lt[data-light="1"] .item.tc.exp .acts button.btn.btn.btn:first-child{padding-left:0!important}
-.lt[data-light="1"] .item.tc.exp,.lt[data-light="1"] .item.tc.now.exp{border:2px solid var(--accent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)!important}
-.lt[data-light="1"] .kpi.on,.lt[data-light="1"] .cx-kpis .kpi.on{border:2px solid var(--accent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)!important}
+.lt[data-light="1"] .item.tc.exp,.lt[data-light="1"] .item.tc.now.exp{border:2px solid var(--accent)!important;box-shadow:none!important}
+.lt[data-light="1"] .kpi.on,.lt[data-light="1"] .cx-kpis .kpi.on{border:2px solid var(--accent)!important;box-shadow:none!important}
 .lt[data-light="1"] :has(>.item.tc){gap:6px!important;row-gap:6px!important}
 .lt[data-light="1"] .li.li-2l{display:grid!important;grid-template-columns:42px minmax(0,1fr) auto!important;grid-template-rows:auto auto;column-gap:12px;row-gap:2px;align-items:center}
 .lt[data-light="1"] .li.li-2l>.av{grid-row:1/span 2;grid-column:1}
@@ -362,9 +362,9 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{width:0;hei
 .lt .lt-tabbar:not(.lt-plana){border-radius:11px!important}
 /* raio único dos cards: 14px em todos os visuais, temas e modos */
 .lt.lt.lt .app :is(.card,.item.tc,.item.c-cli,.item.c-forn,.item.now,.kpi,.hero,.lt-hero,.cad-list,.rowcard,.iv-it,.news,.cx-grp,.rel-card,.cbr-cx-card,.iv-need,.lt-tile,.order-strip,.lt-row){border-radius:14px!important}
-.lt.lt.lt .app:has(.kpis .kpi.on)>.stack:has(>.item.tc){border:2px solid var(--accent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)!important;padding:6px!important;border-radius:14px!important;box-sizing:border-box}
-.lt.lt.lt .app:has(.kpis .kpi.on)>:is(.cx-grp,.cx-fbar~.card.list){border:2px solid var(--accent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)!important;border-radius:14px!important;box-sizing:border-box}
-.lt.lt.lt .app:has(.cx-kpis .kpi.on) :is(.cx-corpo,.cx-det) :is(.card.list,.cx-dia>.card,.cx-grp){border:2px solid var(--accent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)!important}
+.lt.lt.lt .app:has(.kpis .kpi.on)>.stack:has(>.item.tc){border:2px solid var(--accent)!important;box-shadow:none!important;padding:6px!important;border-radius:14px!important;box-sizing:border-box}
+.lt.lt.lt .app:has(.kpis .kpi.on)>:is(.cx-grp,.cx-fbar~.card.list){border:2px solid var(--accent)!important;box-shadow:none!important;border-radius:14px!important;box-sizing:border-box}
+.lt.lt.lt .app:has(.cx-kpis .kpi.on) :is(.cx-corpo,.cx-det) :is(.card.list,.cx-dia>.card,.cx-grp){border:2px solid var(--accent)!important;box-shadow:none!important}
 .lt[data-visual="classico"][data-escuro="1"] .lt-tabbar:not(.lt-plana),.lt[data-visual="bento"][data-escuro="1"] .lt-tabbar:not(.lt-plana),.lt[data-visual="aurora"] .lt-tabbar:not(.lt-plana){box-shadow:0 0 0 1.5px color-mix(in srgb,var(--accent,var(--a2)) 60%,transparent),0 10px 30px rgba(0,0,0,.28)!important}
 @media (max-width:700px){
 html:not([data-visao="web"]) body.lt:not(:has(.lt-tabbar.lt-plana)) .app>:is(.card,.hero,.lt-hero,.kpis,.stack,.item,.rowcard,.news-card,.feed-card,.iv-need),
@@ -461,7 +461,7 @@ window.addEventListener('appinstalled', function(){
 <style id="vc-largura-cliente">html body.lt.lt.lt .app:not(:has(.cx-hero))>.card.list.cx-grps.cx-grps:not(.vc-grps){background:transparent!important;border:0!important;box-shadow:none!important;outline:0!important;border-radius:0!important;padding:0!important;margin-left:-12px!important;margin-right:-12px!important;width:calc(100% + 24px)!important;max-width:calc(100% + 24px)!important;flex:0 0 auto!important;box-sizing:border-box!important}</style>
 <style id="vc-item-linha">html body.lt.lt.lt .app .cx-grp .g-ld>.item.tc{border:0!important;box-shadow:none!important;border-radius:0!important;background:transparent!important;outline:0!important}</style>
 <style id="vc-linha-titulo">html body.lt.lt.lt .app .cx-grp>.cx-gh+.g-ld{border-top:1px solid var(--accent)!important}</style>
-<style id="lista-sem-moldura">html body.lt.lt.lt .app:has(.cx-kpis .kpi.on):not(:has(.cx-hero)) .stack:has(>article.item){border:0!important;box-shadow:none!important;background:transparent!important;padding:0!important;outline:0!important}</style><style id="vc-lancamento-linha">html body.lt.lt.lt .app .cx-grp .g-ld+.g-ld>.item.tc{border-top:1px solid rgba(128,128,128,.55)!important}</style><style id="sem-selecao-texto">html,body,body *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent}input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}</style><style id="pills-claro-desligado">html [data-visual="classico"][data-light="0"] .item.tc .pills{gap:4px!important}html [data-visual="classico"][data-light="0"] .item.tc .pill{padding:3px 7px!important;font-size:10.5px!important}</style><style id="pills-claro-ligado">html [data-visual="classico"][data-light="1"] .item.tc .pill{font-size:12px!important;padding:0 6px 0 0!important}</style>
+<style id="lista-sem-moldura">html body.lt.lt.lt .app:has(.cx-kpis .kpi.on):not(:has(.cx-hero)) .stack:has(>article.item){border:0!important;box-shadow:none!important;background:transparent!important;padding:0!important;outline:0!important}</style><style id="vc-lancamento-linha">html body.lt.lt.lt .app .cx-grp .g-ld+.g-ld>.item.tc{border-top:1px solid rgba(128,128,128,.55)!important}</style><style id="sem-selecao-texto">html,body,body *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent}input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}</style><style id="pills-claro-desligado">html [data-visual="classico"][data-light="0"] .item.tc .pills{gap:4px!important}html [data-visual="classico"][data-light="0"] .item.tc .pill{padding:3px 7px!important;font-size:10.5px!important}</style><style id="pills-claro-ligado">html [data-visual="classico"][data-light="1"] .item.tc .pill{font-size:12px!important;padding:0 6px 0 0!important}</style><style id="cx-cartao-separado">html body.lt.lt.lt:has(.cx-sel) .app .cx-det .card.list.cx-grps.cx-grps.cx-grps:not(.vc-grps) > .cx-grp.cx-grp.cx-grp:not(:has(> .cx-gh[aria-expanded="true"])){border:2px solid var(--accent)!important;border-radius:14px!important;box-shadow:none!important}</style><style id="vendas-receber-seq">.cb-seq{margin:-14px 0 0}.cb-seq-b{background:#25D366!important;color:#fff!important;border:0!important;font-weight:800;gap:8px;display:flex;align-items:center;justify-content:center;width:100%}.item.tc .tc-cbw{gap:8px;white-space:nowrap}.lt[data-light="1"] .item.tc:not(.exp) .tc-cbw{display:flex!important;align-items:center}.item.tc .tc-cbw .tc-more{display:inline-flex!important;position:static!important}</style><style id="cbr-step-esp">.cbr-step-actions{display:flex!important;flex-direction:column!important;gap:8px!important}.cbr-step-actions>.btn.block{width:100%}</style><style id="cobr-chip-sel">.tm-top .lt-chip[data-act="cobr-modelo-usar"][aria-pressed="true"]{background:var(--ink,#141416)!important;color:#fff!important;-webkit-text-fill-color:#fff!important}</style><style id="envio-alto">.bs.tm-bs{height:96dvh!important;max-height:96dvh!important}.bs.tm-bs{padding-bottom:0!important}.bs.tm-bs .tm-foot{padding:8px 0 calc(6px + env(safe-area-inset-bottom))!important;margin-top:4px!important}.bs.tm-bs .bs-h{padding-top:0!important;padding-bottom:0!important;min-height:0!important}.bs.tm-bs .bs-h h2{font-size:22px!important;font-weight:800!important;line-height:1.1!important;margin:0!important}.bs.tm-bs .tm-top{gap:6px!important;padding-top:0!important;margin-top:-2px}.bs.tm-bs .tm-top .cad-tog{margin:0!important}.bs.tm-bs .tm-top .cad-tog .lt-chip{padding:6px 12px!important}.bs.tm-bs .bs-h .bs-x{flex:none!important}.bs.tm-bs .bs-h .cad-tog{margin:0!important;flex:1;min-width:0;flex-wrap:nowrap!important;gap:6px!important}.bs.tm-bs .bs-h .cad-tog .lt-chip{padding:6px 10px!important;font-size:12.5px!important;white-space:nowrap}.mp-btn{width:100%;justify-content:space-between!important;text-align:left}.mp-pop{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.45);display:flex;align-items:flex-end}.mp-in{background:var(--card,#fff);width:100%;max-height:75dvh;overflow:auto;border-radius:22px 22px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom))}.mp-in h3{margin:0 0 10px;font-size:18px}.mp-it{display:block;width:100%;text-align:left;padding:12px 14px;margin:0 0 8px;border:1.5px solid var(--line,#ddd);border-radius:14px;background:transparent;color:inherit;font:inherit}.mp-it b{display:block;font-size:15px}.mp-it small{display:block;opacity:.7;margin-top:2px;max-height:2.6em;overflow:hidden}.mp-it.on{border-color:var(--accent,#d6285c)}</style><style id="envio-sem-contorno">html body.lt.lt.lt .bs.tm-bs :is(.lt-chip,.btn,.mp-btn,.cbr-cx-btn){border:0!important;box-shadow:none!important;outline:0!important}html body.lt.lt.lt .bs.tm-bs .lt-chip:not(.on):not([aria-pressed="true"]){background:transparent!important}</style><style id="envio-nomes">html body.lt.lt.lt .bs.tm-bs .tm-scroll .li{gap:8px!important;padding-left:6px!important;padding-right:6px!important}html body.lt.lt.lt .bs.tm-bs .tm-scroll .li .av{}html body.lt.lt.lt .bs.tm-bs .tm-scroll .li>span:nth-of-type(2){flex:1 1 auto!important;min-width:0!important}html body.lt.lt.lt .bs.tm-bs .tm-scroll .li .num{font-size:14px!important;white-space:nowrap}html body.lt.lt.lt .bs.tm-bs .tm-scroll .li b:not(.num){font-size:14px!important}html body.lt.lt.lt .bs.tm-bs .tm-scroll .li>span:last-child{gap:6px!important}html body.lt.lt.lt .bs.tm-bs .tm-scroll .li .tm-ck{width:20px!important;height:20px!important}</style><style id="card-fechado-dist">.lt[data-light="1"] .item.tc:not(.exp) .tc-r2{display:flex!important;grid-column:1/-1!important;grid-row:2!important;justify-content:space-between!important;align-items:center!important;gap:6px;min-width:0}.lt[data-light="1"] .item.tc:not(.exp) .tc-r2 .tc-cbw{display:contents!important}.lt[data-light="1"] .item.tc:not(.exp) .tc-r2 :is(.tc-1,.tc-more){position:static!important;margin:0!important;grid-column:auto!important;grid-row:auto!important;justify-self:auto!important;align-self:center!important;line-height:1.2!important;white-space:nowrap}.lt[data-light="1"] .item.tc:not(.exp) .tc-r2 .tc-1{color:var(--ink,#141416)!important;-webkit-text-fill-color:var(--ink,#141416)!important;font-weight:700!important;font-size:13px!important;flex:0 0 auto!important;width:auto!important}</style><style id="vendas-cobrar">.item.tc .tc-cobrar,.item.tc .ed-a{display:none}.item.tc .acts .cb-a{margin-left:auto}.lt[data-light="1"] .item.tc:not(.exp) .tc-cobrar{display:flex!important;grid-column:2!important;grid-row:2!important;justify-self:center!important;align-self:center!important}.lt[data-light="1"] .item.tc.exp .tc-edit,.lt[data-light="1"] .item.tc.exp .tc-cobrar{display:none!important}html body.lt[data-light="1"] .item.tc.exp .acts{display:flex!important;flex-wrap:nowrap!important;justify-content:space-between!important;gap:0!important;grid-column:1/-1!important;width:100%}html body.lt[data-light="1"] .item.tc.exp .acts .btn{padding:4px 2px!important;font-size:13px!important}html body.lt[data-light="1"] .item.tc.exp .acts .ed-a{display:flex!important;color:var(--accent,inherit)!important}html body.lt[data-light="1"] .item.tc.exp .acts .cb-a{margin-left:0!important;display:flex!important}</style>
 </head>
 <body>
 <title>Morangos · Gestão</title>
@@ -4970,6 +4970,56 @@ function cobrancaSummary() {
   const tot = dev.reduce((s, d) => s + d.totalFalta, 0);
   return `${dev.length} ${dev.length === 1 ? 'devedor' : 'devedores'} · ${money(tot)}`;
 }
+
+/* mensagens prontas de cobrança (mesmo esquema da transmissão): chave Pix e titular ficam dentro do texto */
+function cobrModelosPadrao() {
+  let c = {}; try { c = JSON.parse(localStorage.getItem('mmr-cobranca-cfg') || '{}') || {}; } catch (_) {}
+  const pix = c.chavePix || ls.get('mmr-wa-numero', '') || 'a combinar';
+  const tit = c.titularPix || 'Morangos Made in Roça';
+  const rod = `Chave Pix: ${pix} (${tit})`;
+  return [
+    { id: 'c1', nome: 'Cobrança padrão', texto: c.modeloPadrao || `Olá, {nome}! Tudo bem? 🍓\nPassando para lembrar do seu pedido de morangos em aberto no valor de {valor}.\n\n{itens}\n\n${rod}\n\nQualquer dúvida, estamos à disposição. Muito obrigado!` },
+    { id: 'c2', nome: 'Lembrete amigável', texto: `Oi, {nome}! 🍓 Tudo certo? Só um lembrete do valor em aberto: {valor}.\n\n{itens}\n\nSe puder acertar hoje, segue o Pix:\n${rod}\n\nObrigado!` },
+    { id: 'c3', nome: 'Cobrança firme', texto: `Olá, {nome}. Consta em aberto o valor de {valor}:\n\n{itens}\n\nPedimos o acerto o quanto antes pelo Pix:\n${rod}\n\nSe já pagou, por favor nos avise. Obrigado!` }
+  ];
+}
+function cobrModelos() { const m = ls.get('mmr-cobr-modelos', null); return Array.isArray(m) && m.length ? m : cobrModelosPadrao(); }
+function cobrSetModelos(m) { ls.set('mmr-cobr-modelos', m); }
+function cobrMsg() { return ls.get('mmr-cobr-msg', '') || cobrModeloAtual().texto; }
+function cobrSalvaMsg() { const m = document.getElementById('cobr-msg'); if (m) ls.set('mmr-cobr-msg', m.value); }
+function cobrModeloAtual() { const ms = cobrModelos(); return ms.find(x => x.id === ls.get('mmr-cobr-sel', '')) || ms[0]; }
+document.addEventListener('input', e => { if (e.target && e.target.id === 'cobr-msg') ls.set('mmr-cobr-msg', e.target.value); });
+function cobrModelosInner() {
+  const ms = cobrModelos(), dev = devedoresLista();
+  return `
+    <p class="muted" style="margin:0 0 10px;font-size:13px">Deixe mensagens prontas de cobrança. Escreva a chave Pix e o titular direto no texto. Ao cobrar, você escolhe uma delas e ainda pode alterar o texto. Use {nome} para o nome do cliente, {valor} para o valor em aberto e {itens} para a lista dos pedidos.</p>
+    ${lembCardHtml('cobr')}
+    <div class="cbr-cfg-card">
+      <div class="cbr-cfg-top">
+        <div class="cbr-cx-icon" aria-hidden="true">${ic('chat')}</div>
+        <div class="cbr-cx-info">
+          <div class="cbr-cx-title"><b>Enviar cobrança</b><span class="cbr-cx-badge">${dev.length} ${dev.length === 1 ? 'cliente' : 'clientes'}</span></div>
+          <p class="cbr-cfg-total">${dev.length ? `Total em aberto: <b class="num">${money(dev.reduce((s, d) => s + d.totalFalta, 0))}</b>` : 'Nenhuma pendência em aberto no momento'}</p>
+        </div>
+      </div>
+      ${dev.length ? `<button type="button" class="cbr-cx-btn cbr-cfg-btn" data-act="cobrancas-fila">${ic('chat')}<span>Abrir fila de cobrança</span>${ic('right')}</button>` : ''}
+    </div>
+    <div class="sec-h" style="margin:4px 0 8px"><h2>Mensagens prontas</h2></div>
+    <div class="card list">${ms.map(m => `<div class="li tc-li" role="button" tabindex="0" data-act="cobr-modelo-editar" data-id="${esc(m.id)}"><span class="av">${ic('chat')}</span><span style="min-width:0"><b>${esc(m.nome)}</b><small>${esc(String(m.texto).replace(/\s+/g, ' '))}</small></span>${ic('right', 'i chev')}</div>`).join('') || '<div class="empty">Nenhuma mensagem pronta ainda.</div>'}</div>`;
+}
+function modalCobrModelos() {
+  openModal('Mensagens de cobrança', cobrModelosInner() + `
+    <div class="form-acts" style="margin-top:12px"><button type="button" class="btn" data-act="close-modal">Fechar</button><button type="button" class="btn primary" data-act="cobr-modelo-editar" data-id="">+ Nova mensagem</button></div>`);
+}
+function modalCobrModeloEdit(id) {
+  const m = cobrModelos().find(x => x.id === id) || { id: '', nome: '', texto: '' };
+  openModal(id ? 'Editar mensagem' : 'Nova mensagem', `
+    <div class="fgrid">
+      <div class="f full"><label for="cm-nome">Nome (aparece no botão)</label><input type="text" id="cm-nome" value="${esc(m.nome)}" placeholder="Ex.: Cobrança com Pix" maxlength="40"></div>
+      <div class="f full"><label for="cm-texto">Mensagem (use {nome}, {valor} e {itens}; escreva aqui a chave Pix e o titular)</label><textarea id="cm-texto" class="cbr-preview no-autofocus" data-no-autofocus="1" rows="9">${esc(m.texto)}</textarea></div>
+    </div>
+    <div class="form-acts">${id ? `<button type="button" class="btn ghost" data-act="cobr-modelo-apagar" data-id="${esc(id)}" style="margin-right:auto">Apagar</button>` : ''}<button type="button" class="btn" data-act="cobr-modelos">Voltar</button><button type="button" class="btn primary" data-act="cobr-modelo-salvar" data-id="${esc(id)}">Salvar mensagem</button></div>`);
+}
 function geraTextoCobranca(devedor) {
   const cfg = getCobrancaCfg();
   const nome = String(devedor.cliente?.nome || 'Cliente').trim();
@@ -4981,7 +5031,7 @@ function geraTextoCobranca(devedor) {
   const pix = cfg.chavePix ? `${cfg.chavePix}` : 'Chave a combinar';
   const titular = cfg.titularPix || '';
 
-  return (cfg.modeloPadrao || '')
+  return (ls.get('mmr-cobr-msg', '') || cobrModeloAtual().texto || '')
     .replace(/{nome}/g, nome)
     .replace(/{valor}/g, valor)
     .replace(/{itens}/g, pedidosStr)
@@ -5028,62 +5078,7 @@ function lockCfgSheet(wrap) {
 }
 
 function cobrancasCfgSheet(wrap) {
-  const cfg = getCobrancaCfg();
-  const devedores = devedoresLista();
-  const totalFalta = devedores.reduce((s, d) => s + d.totalFalta, 0);
-
-  return wrap('Cobranças no WhatsApp', `
-    <p class="muted" style="margin:0 0 14px;font-size:13.5px">
-      Envie lembretes e cobranças personalizadas no WhatsApp com 1 toque, incluindo sua chave Pix e o resumo das compras pendentes.
-    </p>
-    ${lembCardHtml('cobr')}
-
-    <div class="cbr-cfg-card">
-      <div class="cbr-cfg-top">
-        <div class="cbr-cx-icon" aria-hidden="true">${ic('chat')}</div>
-        <div class="cbr-cx-info">
-          <div class="cbr-cx-title">
-            <b>Devedores no momento</b>
-            <span class="cbr-cx-badge">${devedores.length} ${devedores.length === 1 ? 'cliente' : 'clientes'}</span>
-          </div>
-          <p class="cbr-cfg-total">
-            ${devedores.length
-              ? `Total em aberto: <b class="num">${money(totalFalta)}</b>`
-              : 'Nenhuma pendência em aberto no momento'}
-          </p>
-        </div>
-      </div>
-      ${devedores.length ? `
-        <button type="button" class="cbr-cx-btn cbr-cfg-btn" data-act="cobrancas-fila">
-          ${ic('chat')}
-          <span>Abrir fila de cobrança</span>
-          ${ic('right')}
-        </button>
-      ` : ''}
-    </div>
-
-    <form data-form="cobranca-cfg-salvar" style="display:grid;gap:14px">
-      <div class="sec-h" style="margin:2px 0 -2px"><h2>Dados do Pix para cobrança</h2></div>
-      <div class="f">
-        <label for="cbr-pix">Chave Pix da empresa</label>
-        <input type="text" id="cbr-pix" name="chavePix" value="${esc(cfg.chavePix)}" placeholder="Ex: CNPJ, celular, e-mail ou chave aleatória">
-        <small class="muted">Aparece na mensagem pronta enviada ao cliente.</small>
-      </div>
-      <div class="f">
-        <label for="cbr-titular">Titular da conta Pix</label>
-        <input type="text" id="cbr-titular" name="titularPix" value="${esc(cfg.titularPix)}" placeholder="Ex: Morangos Made in Roça Ltda">
-      </div>
-
-      <div class="sec-h" style="margin:6px 0 -2px"><h2>Modelo da mensagem</h2></div>
-      <div class="f">
-        <label for="cbr-modelo">Texto padrão da cobrança</label>
-        <textarea id="cbr-modelo" name="modeloPadrao" rows="6" style="resize:vertical;font-size:13px;line-height:1.4">${esc(cfg.modeloPadrao)}</textarea>
-        <small class="muted">Variáveis automáticas: <b>{nome}</b>, <b>{valor}</b>, <b>{itens}</b>, <b>{pix}</b>, <b>{titular}</b></small>
-      </div>
-
-      <button type="submit" class="btn primary block">Salvar configurações de cobrança</button>
-    </form>
-  `);
+  return wrap('Cobranças no WhatsApp', cobrModelosInner() + `<div class="form-acts" style="margin-top:12px"><button type="button" class="btn primary block" data-act="cobr-modelo-editar" data-id="">+ Nova mensagem</button></div>`);
 }
 
 function modalConfigPin() {
@@ -5215,6 +5210,8 @@ function modalFilaCobranca() {
   abrirEnvio(`
     <div class="tm-top">
       ${tmTog('c', 0)}
+      <button type="button" class="btn ghost mp-btn" data-act="msg-pick" data-k="c"><span>Escolher mensagem pronta</span>${ic('right')}</button>
+      <textarea id="cobr-msg" class="cbr-preview no-autofocus" data-no-autofocus="1" rows="6" aria-label="Mensagem de cobrança (use {nome}, {valor} e {itens})">${esc(cobrMsg())}</textarea>
       <div class="tm-stat">
         <div><small class="muted">Total em aberto</small><b class="num" style="color:var(--red-ink)">${money(totalFalta)}</b></div>
         <div style="text-align:right"><small class="muted">Clientes com débito</small><b class="num">${devs.length} (${totalPed} ${totalPed === 1 ? 'pedido' : 'pedidos'})</b></div>
@@ -5279,7 +5276,7 @@ function modalCobrancaSequencial(idx = 0) {
       </div>
 
       <div class="cbr-step-actions">
-        <button type="button" class="btn block" style="background:#25D366;color:#fff;border:0;font-weight:800;padding:14px;font-size:15px;gap:8px" data-act="cbr-seq-abrir" data-v="${idx}" ${tel ? '' : 'disabled'}>
+        <button type="button" class="btn block" style="background:#25D366;color:#fff;border:0;font-weight:800;gap:8px" data-act="cbr-seq-abrir" data-v="${idx}" ${tel ? '' : 'disabled'}>
           ${ic('chat')} Abrir WhatsApp de ${esc((d.cliente?.nome || '').split(' ')[0])} e Enviar
         </button>
         ${!tel ? '<small style="color:var(--red-ink);text-align:center">Cadastre o telefone deste cliente para abrir o WhatsApp.</small>' : ''}
@@ -5386,19 +5383,33 @@ function transmAtualiza() {
 }
 const tmTog = (k, mb = 12) => `<div class="lt-chips cad-tog" role="group" aria-label="Tipo de envio" style="margin-bottom:${mb}px"><button type="button" class="lt-chip ${k === 't' ? 'on' : ''}" data-act="transm-aba" data-v="t" aria-pressed="${k === 't'}">Transmissão</button><button type="button" class="lt-chip ${k === 'c' ? 'on' : ''}" data-act="transm-aba" data-v="c" aria-pressed="${k === 'c'}">Cobrança</button></div>`;
 /* Troca só o conteúdo quando a janela "Enviar no WhatsApp" já está aberta (alternar Transmissão/Cobrança sem piscar) */
+
+function msgPickOpen(k) {
+  const ms = k === 'c' ? cobrModelos() : transmModelos();
+  const sel = k === 'c' ? cobrModeloAtual().id : '';
+  const d = document.createElement('div'); d.className = 'mp-pop'; d.dataset.act = 'msg-pick-x';
+  d.innerHTML = `<div class="mp-in" data-stop="1"><h3>Mensagens prontas</h3>${ms.map(m => `<button type="button" class="mp-it ${m.id === sel ? 'on' : ''}" data-act="msg-pick-sel" data-k="${k}" data-id="${esc(m.id)}"><b>${esc(m.nome)}</b><small>${esc(String(m.texto).replace(/\s+/g, ' '))}</small></button>`).join('') || '<p class="muted">Nenhuma mensagem pronta ainda.</p>'}</div>`;
+  document.body.appendChild(d);
+}
+function tmMoveTog(bs) {
+  return;
+  const h = bs.querySelector('.bs-h'); if (!h) return;
+  h.querySelectorAll(':scope > .cad-tog').forEach(e => e.remove());
+  const t = bs.querySelector('#mform .tm-top .cad-tog'); if (t) h.insertBefore(t, h.querySelector('.bs-x'));
+}
 function abrirEnvio(inner, k, onOpen) {
   const bs = $modal.querySelector('.bs'), tt = $modal.querySelector('#mtitle');
   if (bs && tt && tt.textContent === 'Enviar no WhatsApp') {
-    const f = bs.querySelector('#mform'); f.innerHTML = inner; bs.classList.add('tm-bs'); bs.scrollTop = 0;
+    const f = bs.querySelector('#mform'); f.innerHTML = inner; bs.classList.add('tm-bs'); bs.scrollTop = 0; tmMoveTog(bs);
     if (onOpen) onOpen();
-  } else openModal('Enviar no WhatsApp', inner, undefined, () => { $modal.querySelector('.bs')?.classList.add('tm-bs'); if (onOpen) onOpen(); });
+  } else openModal('Enviar no WhatsApp', inner, undefined, () => { const b0 = $modal.querySelector('.bs'); b0?.classList.add('tm-bs'); if (b0) tmMoveTog(b0); if (onOpen) onOpen(); });
 }
 function modalTransmissao() {
   const gr = transmCidades(), ms = transmModelos();
   abrirEnvio(`
     <div class="tm-top">
       ${tmTog('t', 0)}
-      ${ms.length ? `<div class="lt-chips" role="group" aria-label="Mensagens prontas">${ms.map(m => `<button type="button" class="lt-chip" data-act="transm-modelo-usar" data-id="${esc(m.id)}">${esc(m.nome)}</button>`).join('')}</div>` : ''}
+      ${ms.length ? `<button type="button" class="btn ghost mp-btn" data-act="msg-pick" data-k="t"><span>Escolher mensagem pronta</span>${ic('right')}</button>` : ''}
       <textarea id="transm-msg" class="cbr-preview no-autofocus" data-no-autofocus="1" rows="4" aria-label="Mensagem (use {nome} para o nome do cliente)">${esc(transmMsg())}</textarea>
       <div class="tm-cnt"><b id="transm-n">0 selecionados</b><button type="button" class="lt-chip" data-act="transm-todos">Todos</button></div>
     </div>
@@ -5650,9 +5661,9 @@ const statusPill = s => `<span class="pill ${STATUS_PILL[s] || 'p-gray'}">${STAT
 const origemTxt = v => v.origem === 'app' ? 'pelo app' : v.origem === 'chat' ? 'pelo chat' : 'avulsa';
 /* card padronizado: 5 linhas fixas (título+valor, info, detalhe, etiquetas, botões), toque abre a edição */
 const abrevNome = (n, max = 0) => { n = String(n || '').trim(); if (n.length <= max) return n; const p = n.split(/\s+/); if (p.length < 3) return n; const lig = /^(d[aeo]s?|e)$/i; const mid = p.slice(1, -1).map(w => lig.test(w) ? w : w[0].toUpperCase() + '.'); let r = [p[0], ...mid, p[p.length - 1]].join(' '); if (r.length > max) r = [p[0], ...mid.filter(w => !lig.test(w)), p[p.length - 1]].join(' '); return r; };
-const tcard = ({ act, id, cls = '', lead = '', side = '', title, val, meta, det, pills, acts }) => `<article class="item tc ${cls}" data-act="${act}" data-id="${id}" tabindex="0" aria-label="${esc(title)}: tocar para editar">${side}
+const tcard = ({ act, id, cls = '', lead = '', side = '', title, val, meta, det, pills, acts, cobrar = '' }) => `<article class="item tc ${cls}" data-act="${act}" data-id="${id}" tabindex="0" aria-label="${esc(title)}: tocar para editar">${side}
     <div class="tc-l1">${lead}<b class="tc-t" data-full="${esc(title)}">${esc(title)}</b><span class="val">${val}</span></div>
-    <div class="tc-r2"><small class="tc-1"><span>${meta || '&nbsp;'}</span></small><button type="button" class="tc-more tc-edit" data-act="${act}" data-id="${id}">Editar</button></div>
+    <div class="tc-r2"><small class="tc-1"><span>${meta || '&nbsp;'}</span></small>${cobrar}<button type="button" class="tc-more tc-edit" data-act="${act}" data-id="${id}">Editar</button></div>
     <small class="tc-1 tc-det"><span>${det || '&nbsp;'}</span></small>
     <div class="tc-f"><div class="pills">${pills || ''}</div></div>
     <div class="acts" data-act="noop">${acts || ''}</div>
@@ -5671,13 +5682,13 @@ function pendencias() {
   const nl = naoLidasG(), cn = conversasNaoLidas();
   if (nl) p.push(['Responder', 'chat', 'Mensagens sem responder', cn.map(c => c.nome).slice(0, 2).join(', '), nl, 'go-conversas', '', 'red']);
   const novos = S.vendas.filter(v => v.status === 'recebido');
-  if (novos.length) p.push(['Responder', 'receipt', 'Pedidos novos para separar', novos.map(v => v.cliente?.nome).filter(Boolean).slice(0, 2).join(', '), novos.length, 'go-vendas-abertas', '', 'red']);
+  if (novos.length) p.push(['Responder', 'receipt', 'Pedidos para pôr em rota', novos.map(v => v.cliente?.nome).filter(Boolean).slice(0, 2).join(', '), novos.length, 'go-entregas', '', 'red']);
   const pix = S.vendas.filter(v => v.clienteInformouPix && !v.pago && v.status !== 'cancelado');
   if (pix.length) p.push(['Receber', 'cash', 'Pix para confirmar', pix.map(v => v.cliente?.nome).filter(Boolean).slice(0, 2).join(', '), pix.length, 'go-vendas-receber', '', 'warn']);
   const rec = aReceber();
-  if (rec.length) p.push(['Receber', 'wallet', 'Vendas sem receber', money(rec.reduce((s, v) => s + vFalta(v), 0)), rec.length, 'go-vendas-receber', '', 'warn']);
+  if (rec.length) p.push(['Receber', 'wallet', 'Vendas sem receber', money(rec.reduce((s, v) => s + vFalta(v), 0)), rec.length, 'cobrancas-fila', '', 'warn']);
   const ap = aPagar();
-  if (ap.length) p.push(['Pagar', 'cart', 'Compras a pagar', money(ap.reduce((s, c) => s + cFalta(c), 0)), ap.length, 'go-caixa-aberto', 'cpagar', 'warn']);
+  if (ap.length) p.push(['Pagar', 'cart', 'Compras a pagar', money(ap.reduce((s, c) => s + cFalta(c), 0)), ap.length, 'go-compras-pagar', '', 'warn']);
   const dpg = despAPagar();
   if (dpg.length) p.push(['Pagar', 'cash', 'Despesas a pagar', money(dpg.reduce((s, d) => s + restante('despesas', d), 0)), dpg.length, 'go-caixa-aberto', 'dpagar', 'warn']);
   const est = S.vendas.filter(v => v.status === 'cancelado' && v.pago && n2((v.total || 0) - somaE(v)) > 0);
@@ -6218,7 +6229,7 @@ function gConfig() {
   <div class="sec-h"><h2>Loja e cadastros</h2></div>
   <nav class="card menu-list cfg-list" aria-label="Loja e cadastros">
     ${cfgRow('receipt', 'Categorias de despesa', pl(catLista().length, 'categoria', 'categorias'), 'sheet', 'cat-cfg')}
-    ${cfgRow('chat', 'Cobranças no WhatsApp', cobrancaSummary(), 'sheet', 'cobrancas-cfg')}
+    ${cfgRow('chat', 'Cobranças no WhatsApp', pl0(cobrModelos().length, 'mensagem pronta', 'mensagens prontas'), 'cobr-modelos', 'x')}
     ${cfgRow('megaphone', 'Lista de transmissão', pl0(transmModelos().length, 'mensagem pronta', 'mensagens prontas'), 'transm-modelos', 'x')}
     ${cfgRow('megaphone', 'Notícias', `${newsNoAr().length} no ar`, 'go-cfg', 'noticias')}
   </nav>
@@ -6281,14 +6292,19 @@ function vendaItem(v) {
   const next = { recebido: ['separado', 'Separar'], separado: ['em_rota', 'Pôr na rota'], em_rota: ['entregue', 'Entregue'] }[v.status];
   const temEst = estornos(v).length > 0;
   const acts = v.status === 'cancelado' ? (temEst ? `<button class="btn small ghost" data-act="cx-det" data-col="vendas" data-id="${v.id}">Ver estorno</button>` : `<button class="btn small ghost" data-act="excluir-lanc" data-col="vendas" data-id="${v.id}" ${W()}>Excluir</button>`) :
-    `${v.pago ? (temEst ? '' : `<button class="btn small ghost" data-act="pago" data-id="${v.id}" data-v="0" ${W()}>Desmarcar pago</button>`) : `<button class="btn small green" data-act="pago" data-id="${v.id}" data-v="1" ${W()}>Marcar pago</button>`}
+    `${v.pago ? (temEst ? '' : `<button class="btn small ghost" data-act="pago" data-id="${v.id}" data-v="0" ${W()}>Desmarcar pago</button>`) : `<button class="btn small green" data-act="pago" data-id="${v.id}" data-v="1" ${W()}>Marcar recebido</button>`}
       ${vLiq(v) > 0 && (v.pago || v.status === 'entregue') ? `<button class="btn small ghost" data-act="estornar" data-col="vendas" data-id="${v.id}" ${W()}>Estornar</button>` : ''}
       ${next ? `<button class="btn small" data-act="status" data-id="${v.id}" data-v="${next[0]}" ${W()}>${next[1]}</button>` : ''}
       ${v.status !== 'entregue' && !v.pago ? `<button class="btn small ghost" data-act="cancelar" data-id="${v.id}" ${W()}>Cancelar</button>` : ''}`;
+  const devendo = v.status !== 'cancelado' && vFalta(v) > 0;
+  const acts2 = acts + (devendo ? `<button type="button" class="btn small ghost cb-a" data-act="cobranca-ind" data-id="${v.id}" title="Cobrar no WhatsApp">Cobrar</button>` : '') + `<button type="button" class="btn small ghost ed-a" data-act="editar-venda" data-id="${v.id}">Editar</button>`;
+  const recBtn = v.status !== 'cancelado' && !v.pago ? `<button type="button" class="tc-more tc-rec" data-act="pago" data-id="${v.id}" data-v="1" ${W()}>Marcar recebido</button>` : '';
+  const cobBtn = devendo ? `<button type="button" class="tc-more tc-cb" data-act="cobranca-ind" data-id="${v.id}" title="Cobrar no WhatsApp">Cobrar</button>` : '';
+  const cobrarBtn = recBtn || cobBtn ? `<span class="tc-cobrar tc-cbw">${recBtn}${cobBtn}</span>` : '';
   return tcard({ act: 'editar-venda', id: v.id, cls: 'has-side', side: `<span class="tc-ico side">${ic('receipt')}</span>`, title: v.cliente?.nome || 'Cliente avulso', val: money(v.total),
     meta: fmtDT(v.ts),
     det: esc(['Venda ' + origemTxt(v), v.cliente?.endereco || 'Sem endereço', itemsText(v.itens)].join(' · ')) + (v.obs ? ' · ' + esc(v.obs) : ''),
-    pills: `${statusPill(v.status)}${v.status !== 'cancelado' ? pagoPill(v) : ''}${estPill('vendas', v)}${formaPill(v.forma)}`, acts });
+    pills: `${statusPill(v.status)}${v.status !== 'cancelado' ? pagoPill(v) : ''}${estPill('vendas', v)}${formaPill(v.forma)}`, acts: acts2, cobrar: cobrarBtn });
 }
 const VTIPOS = { todas: 'Todas', app: 'Pelo app', chat: 'Pelo chat', avulsa: 'Avulsas' };
 const VPED = { todas: 'Todos', abertas: 'Em andamento', receber: 'A receber', entregues: 'Entregues', canceladas: 'Cancelados' };
@@ -6380,12 +6396,13 @@ function gEntregas() {
     pills: `${v._ids && v._ids.length > 1 ? `<span class="pill p-gray">${v._ids.length} pedidos</span>` : ''}${i === 0 ? '<span class="pill p-red">Próxima</span>' : ''}${v.pago ? '<span class="pill p-ok">Pago</span>' : parcV(v) > 0 ? parcPill(v, vFalta(v), 'Parcial') : '<span class="pill p-no">Cobrar</span>'}${formaPill(v.forma)}`,
     acts: `<button class="btn small green" data-act="status" data-id="${v.id}" data-ids="${(v._ids || [v.id]).join(',')}" data-v="entregue" ${W()}>Entregue</button>
       <button class="btn small ghost" data-act="ver-rota-cliente" data-id="${v.id}">Ver progresso</button>
-      <button class="btn small ghost tc-rota" data-act="status" data-id="${v.id}" data-ids="${(v._ids || [v.id]).join(',')}" data-v="separado" ${W()}>Tirar da rota</button>` }); };
+      <button class="btn small ghost tc-rota" data-act="status" data-id="${v.id}" data-ids="${(v._ids || [v.id]).join(',')}" data-v="separado" ${W()}>Tirar da rota</button>
+      <button type="button" class="btn small ghost ed-a" data-act="editar-entrega" data-id="${v.id}">Editar</button>` }); };
   const sepHtml = v => tcard({ act: 'editar-entrega', id: v.id, title: v.cliente?.nome || 'Cliente', val: money(v.total),
     meta: `<span>${esc(cidadeEntrega(v))}</span>`,
     det: esc([v.cliente?.endereco || 'Sem endereço', itemsText(v.itens)].join(' · ')) + (v.obs ? ' · ' + esc(v.obs) : ''),
     pills: `${v._ids && v._ids.length > 1 ? `<span class="pill p-gray">${v._ids.length} pedidos</span>` : ''}${statusPill(v.status)}${pagoPill(v)}${formaPill(v.forma)}`,
-    acts: v.status === 'recebido' ? `<button class="btn small primary tc-rota" data-act="status" data-id="${v.id}" data-ids="${(v._ids || [v.id]).join(',')}" data-v="separado" ${W()}>Separar</button>` : `<button class="btn small primary tc-rota" data-act="status" data-id="${v.id}" data-ids="${(v._ids || [v.id]).join(',')}" data-v="em_rota" ${W()}>Pôr na rota</button>` });
+    acts: `<button class="btn small primary tc-rota" data-act="status" data-id="${v.id}" data-ids="${(v._ids || [v.id]).join(',')}" data-v="em_rota" ${W()}>Pôr na rota</button><button type="button" class="btn small ghost ed-a" data-act="editar-entrega" data-id="${v.id}">Editar</button>` });
   const doneHtml = v => `<div class="li tc-li" data-act="editar-entrega" data-id="${v.id}" tabindex="0"><span class="av in">${ic('check')}</span><span class="en-ok-t"><b>${esc(v.cliente?.nome || 'Cliente')}</b>${(() => { const p = String(v.cliente?.endereco || '').split(' · '); return `<small>${esc(p[0] || '')}</small><small>${esc((p.length > 2 && bnorm(p[p.length - 1]) === bnorm(cidadeEntrega(v)) ? p.slice(1, -1) : p.slice(1)).join(' · '))}</small>`; })()}</span><span class="val">${money(v.total)}</span></div>`;
   /* Entregues: separado por dia e, dentro do dia, por cidade; a quantidade fica só no nome da cidade */
   const doneAgrupa = arr => {
@@ -6399,7 +6416,7 @@ function gEntregas() {
   `<div class="sec-h"><h2>Rota · ${q ? rotaI.length + ' de ' + r.length : r.length} ${r.length === 1 ? 'parada' : 'paradas'}</h2><div class="cx-fseg sec-seg"><button class="chip" data-act="filter" data-k="eg" data-v="cidade" aria-pressed="${porCid}">Por cidade</button><button class="chip" data-act="filter" data-k="eg" data-v="lista" aria-pressed="${!porCid}">Lista</button>${r.length ? '<button class="chip" data-act="fin-abrir">Finalizar</button>' : ''}</div>${r.length ? '<button class="link rt-lk" data-act="rota-mapa">Mapa e otimizar</button>' : ''}</div>
   <div class="stack">${agrupa(rotaI, x => x.v, rotaHtml, false, (c, it) => it.length > 1 ? `<button class="link" data-act="rota-tirar" data-cid="${esc(c)}" ${W()}>Tirar todos</button>` : '') || emptyBox(q && r.length ? nada : 'Nenhuma entrega na rota.')}</div>
   <div class="sec-h"><h2>Aguardando rota · ${q ? sepF.length + ' de ' + sep.length : sep.length}</h2></div>
-  <div class="stack">${agrupa(sepF, v => v, sepHtml, true, (c, it) => it.filter(x => x.status === 'separado').length > 1 ? `<button class="link" data-act="rota-todos" data-cid="${esc(c)}" ${W()}>Pôr todos</button>` : '') || `<p class="sub" style="margin:0">${q && sep.length ? nada : 'Nada esperando.'}</p>`}</div>
+  <div class="stack">${agrupa(sepF, v => v, sepHtml, true, (c, it) => it.length > 1 ? `<button class="link" data-act="rota-todos" data-cid="${esc(c)}" ${W()}>Pôr todos</button>` : '') || `<p class="sub" style="margin:0">${q && sep.length ? nada : 'Nada esperando.'}</p>`}</div>
   <div class="sec-h"><h2>Entregues</h2>${doneF.length ? `<span class="muted num">${money(doneTot)}</span>` : ''}</div>
   ${doneF.length ? `<div class="card list">${doneAgrupa(doneF)}</div>` : `<p class="sub" style="margin:0">${q && done.length ? nada : ui.ep === 'hoje' ? 'Nenhuma ainda.' : 'Nenhuma entrega neste período.'}</p>`}`;
 }
@@ -6507,15 +6524,18 @@ function cxGruposLi(prefixo, entries) {
 /* lista "Compras a pagar" (mesmo card no Caixa e na tela Compras); fechaHTML = botão de fechar */
 function iniciaisNome(n) { const p = String(n).trim().split(/\s+/).filter(Boolean); if (!p.length) return 'A'; const a = p[0][0], b = p.length > 1 ? p[p.length - 1][0] : ''; return (a + b).toUpperCase(); }
 function cxReceberHTML(rec, fechaHTML, banner = '', porCidade = false) {
+  const seqBtn = rec.length ? `<div class="cb-seq"><button type="button" class="btn block cb-seq-b" data-act="cobrancas-fila">${ic('chat')}<span> Iniciar cobrança em sequência</span></button></div>` : '';
   return `<div class="sec-h"><h2>A receber · ${rec.length}</h2>${fechaHTML}</div>
     ${banner}
-    ${cxContas('receber', rec.map(v => ({ nome: v.cliente?.nome || 'Cliente avulso', grp: porCidade ? cidadeEntrega(v) : '', valor: vFalta(v), gl: CX_SEM_BUSCA ? `<div class="g-ld">${vendaItem(v)}</div>` : '', li: `<div class="li tc-li li-2l" data-act="cx-det" data-col="vendas" data-id="${v.id}" tabindex="0"><span class="av">${esc(iniciaisNome(v.cliente?.nome || 'A'))}</span><b>Venda${v.forma ? `<span class="hf"> · ${esc(FORMAS_CURTO[v.forma] || FORMAS[v.forma] || v.forma)}</span>` : ''}<span class="hf"> · ${new Date(v.ts).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}</span></b><span class="cx-v"><span class="val">${money(vFalta(v))}</span><div style="display:flex;align-items:center;gap:6px;margin-top:2px"><button type="button" class="cbr-row-btn" data-act="cobranca-ind" data-id="${v.id}" title="Cobrar no WhatsApp">${ic('chat')} cobrar</button><button class="link" data-act="pago" data-id="${v.id}" data-v="1" ${W()}>marcar recebido</button></div></span><span class="nm" data-nome="${esc(v.cliente?.nome || 'Cliente avulso')}" data-dt="">${esc(v.cliente?.nome || 'Cliente avulso')}</span></div>` })), 'Nada a receber. Todas as vendas estão pagas.', porCidade)}`;
+    ${cxContas('receber', rec.map(v => ({ nome: v.cliente?.nome || 'Cliente avulso', grp: porCidade ? cidadeEntrega(v) : '', valor: vFalta(v), gl: CX_SEM_BUSCA ? `<div class="g-ld">${vendaItem(v)}</div>` : '', li: `<div class="li tc-li li-2l" data-act="cx-det" data-col="vendas" data-id="${v.id}" tabindex="0"><span class="av">${esc(iniciaisNome(v.cliente?.nome || 'A'))}</span><b>Venda${v.forma ? `<span class="hf"> · ${esc(FORMAS_CURTO[v.forma] || FORMAS[v.forma] || v.forma)}</span>` : ''}<span class="hf"> · ${new Date(v.ts).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}</span></b><span class="cx-v"><span class="val">${money(vFalta(v))}</span><div style="display:flex;align-items:center;gap:6px;margin-top:2px"><button type="button" class="cbr-row-btn" data-act="cobranca-ind" data-id="${v.id}" title="Cobrar no WhatsApp">${ic('chat')} cobrar</button><button class="link" data-act="pago" data-id="${v.id}" data-v="1" ${W()}>marcar recebido</button></div></span><span class="nm" data-nome="${esc(v.cliente?.nome || 'Cliente avulso')}" data-dt="">${esc(v.cliente?.nome || 'Cliente avulso')}</span></div>` })), 'Nada a receber. Todas as vendas estão pagas.', porCidade)}
+    ${seqBtn}`;
 }
 const compraCardT = c => tcard({ act: 'editar-compra', id: c.id, cls: 'has-side', side: `<span class="tc-ico side">${ic('cart')}</span>`, title: c.fornecedor || 'Roça', val: money(c.total),
     meta: fmtDT(c.ts) + (c.obs ? ' · ' + esc(c.obs) : ''),
     det: esc((c.itens || []).map(i => `${fmtNum(i.qtd)}× ${i.nome} a ${money(i.custo)}`).join(', ')),
     pills: `${c.pago ? '<span class="pill p-ok">Pago</span>' : parcV(c) > 0 ? parcPill(c, cFalta(c), 'Parcial') : '<span class="pill p-no">A pagar</span>'}${estPill('compras', c)}${formaPill(c.forma)}`,
-    acts: `${c.pago || !cAberto(c) ? '' : `<button class="btn small green" data-act="compra-paga" data-id="${c.id}" ${W()}>Marcar paga</button>`}${cAberto(c) > 0 ? `<button class="btn small ghost" data-act="estornar" data-col="compras" data-id="${c.id}" ${W()}>Estornar</button>` : ''}${estornos(c).length ? '' : `<button class="btn small ghost" data-act="apagar-compra" data-id="${c.id}" ${W()}>Apagar</button>`}` });
+    cobrar: c.pago || !cAberto(c) ? '' : `<button type="button" class="tc-more tc-cobrar" data-act="compra-paga" data-id="${c.id}" ${W()}>Marcar paga</button>`,
+    acts: `${c.pago || !cAberto(c) ? '' : `<button class="btn small green" data-act="compra-paga" data-id="${c.id}" ${W()}>Marcar paga</button>`}${cAberto(c) > 0 ? `<button class="btn small ghost" data-act="estornar" data-col="compras" data-id="${c.id}" ${W()}>Estornar</button>` : ''}${estornos(c).length ? '' : `<button class="btn small ghost" data-act="apagar-compra" data-id="${c.id}" ${W()}>Apagar</button>`}<button type="button" class="btn small ghost ed-a" data-act="editar-compra" data-id="${c.id}">Editar</button>` });
 function cxPagarHTML(pag, fechaHTML) {
   return `<div class="sec-h"><h2>Compras a pagar · ${pag.length}</h2>${fechaHTML}</div>
     ${cxContas('cpagar', pag.map(c => ({ nome: c.fornecedor || 'Roça', valor: cFalta(c), gl: CX_SEM_BUSCA ? `<div class="g-ld">${compraCardT(c)}</div>` : '', li: `<div class="li tc-li li-2l" data-act="cx-det" data-col="compras" data-id="${c.id}" tabindex="0"><span class="av out">${ic('cart')}</span><b>Compra${c.forma ? `<span class="hf"> · ${esc(FORMAS_CURTO[c.forma] || FORMAS[c.forma] || c.forma)}</span>` : ''}<span class="hf"> · ${new Date(c.ts).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}</span></b><span class="cx-v"><span class="val">${money(cFalta(c))}</span><button class="link" data-act="compra-paga" data-id="${c.id}" ${W()}>marcar paga</button></span><span class="nm" data-nome="${esc(c.fornecedor || 'Roça')}" data-dt="">${esc(c.fornecedor || 'Roça')}</span></div>` })), 'Nenhuma compra a pagar.')}`;
@@ -7368,7 +7388,7 @@ const AJ_G = [
   ['Vendas', [
     ['Como lançar uma venda avulsa?', '<ol><li>Em <b>Vendas</b>, toque no <b>+</b>.</li><li>Escolha o <b>Cliente</b> (opcional): telefone e endereço vêm do cadastro.</li><li>Em <b>Itens</b>, escolha produto, quantidade e preço. <b>+ Item</b> adiciona outro.</li><li>Escolha a <b>Forma de pagamento</b> e deixe <b>Já foi pago</b> marcado se recebeu.</li><li>Em <b>Entrega</b>: já entregue, entregar depois ou pôr na rota agora.</li><li>Toque em <b>Salvar</b>. O estoque é descontado na hora.</li></ol>', [['Lançar venda avulsa', 'nova-venda']]],
     ['O que é venda na porteira e como lanço?', 'É quando o cliente vem à roça e compra ali mesmo, sem entrega. Lance uma <b>venda avulsa</b>, em <b>Entrega</b> escolha <b>Já entregue / retirado</b> e marque <b>Já foi pago</b> se recebeu na hora. O estoque desce e o valor entra no caixa.', [['Lançar venda avulsa', 'nova-venda']]],
-    ['Como andar com um pedido até a entrega?', 'O botão do cartão leva à próxima etapa: <b>Recebido → Separar → Pôr na rota → Entregue</b>. Os pedidos feitos pela Loja chegam como <b>Recebido</b>.', [['Ver pedidos em andamento', 'go-vendas-abertas']]],
+    ['Como andar com um pedido até a entrega?', 'O botão do cartão leva à próxima etapa: <b>Recebido → Pôr na rota → Entregue</b>. Os pedidos feitos pela Loja chegam como <b>Recebido</b>.', [['Ver pedidos em andamento', 'go-vendas-abertas']]],
     ['Como marcar uma venda como paga?', 'Toque em <b>Marcar pago</b> no cartão da venda, ou em <b>Caixa → A receber → recebido</b>. Se marcou por engano, use <b>Desmarcar pago</b>.', [['Ver vendas a receber', 'go-vendas-receber']]],
     ['O cliente disse que pagou no Pix. E agora?', 'A venda fica com a etiqueta <b>Cliente diz que pagou</b> e aparece em <b>Pix para confirmar</b>. Confira no banco se o dinheiro caiu e só então toque em <b>Marcar pago</b>.', [['Ver vendas a receber', 'go-vendas-receber']]],
     ['Como vender fiado (a prazo)?', 'Na venda, escolha <b>Fiado (a prazo)</b>. O <b>Já foi pago</b> desmarca sozinho e a venda fica <b>A receber</b>, aparecendo em Pendências e no Caixa até ser paga.', [['Lançar venda avulsa', 'nova-venda'], ['Ver vendas a receber', 'go-vendas-receber']]],
@@ -7377,7 +7397,7 @@ const AJ_G = [
     ['Como usar os filtros de Vendas?', 'No topo: <b>Tipo de venda</b> (pelo app, pelo chat, avulsas), <b>Pedido</b> (em andamento, a receber, entregues, cancelados) e <b>Período</b>. Abaixo aparece quantas vendas e a soma.', [['Abrir Vendas', 'go', 'vendas']]],
   ]],
   ['Entregas e rota', [
-    ['Como montar a rota do dia?', '<ol><li>Abra <b>Entregas</b>.</li><li>Em <b>Aguardando rota</b>, toque em <b>Pôr na rota</b> em cada pedido, ou em <b>Pôr todos</b>. Pedido ainda não separado mostra <b>Separar</b> primeiro, e o <b>Pôr todos</b> leva só os separados.</li><li>Acerte a ordem com <b>↑</b> e <b>↓</b>, ou use <b>Mapa e otimizar</b>. A primeira parada é a <b>Próxima</b>.</li></ol>', [['Abrir Entregas', 'go', 'entregas']]],
+    ['Como montar a rota do dia?', '<ol><li>Abra <b>Entregas</b>.</li><li>Em <b>Aguardando rota</b>, toque em <b>Pôr na rota</b> em cada pedido, ou em <b>Pôr todos</b>. O <b>Pôr todos</b> leva todos os pedidos da cidade.</li><li>Acerte a ordem com <b>↑</b> e <b>↓</b>, ou use <b>Mapa e otimizar</b>. A primeira parada é a <b>Próxima</b>.</li></ol>', [['Abrir Entregas', 'go', 'entregas']]],
     ['Como marcar uma entrega como feita?', 'Toque em <b>Entregue</b> na parada. A próxima sobe na fila e os clientes veem a fila andar. As entregas feitas ficam em <b>Entregues</b> e contam no bloco <b>Rota de hoje</b> do Início.', [['Abrir Entregas', 'go', 'entregas']]],
     ['Como ver a rota no mapa e otimizar?', '<ol><li>Em <b>Entregas</b>, toque em <b>Mapa e otimizar</b>.</li><li>O app localiza os endereços e mostra as paradas numeradas no mapa.</li><li>Toque em <b>Otimizar rota</b> para ver a melhor ordem, a distância e o tempo.</li><li><b>Ver todas</b> enquadra todas as paradas; <b>Google Maps</b> abre a rota para dirigir.</li></ol>Toque num card da lista para ir ao pino dele.', [['Abrir o mapa da rota', 'go-rota-mapa']]],
     ['O endereço caiu no lugar errado no mapa.', 'Arraste o pino até o lugar certo, ou toque em <b>Corrigir local</b> no card e depois no mapa. <b>Refazer busca</b> procura o endereço de novo. Quando o endereço não é achado, o app usa um local aproximado pelo bairro e avisa o motivo.', [['Abrir o mapa da rota', 'go-rota-mapa']]],
@@ -11467,7 +11487,7 @@ document.addEventListener('click', async e => {
       render();
       break;
     }
-    case 'cbr-iniciar-seq': if (devedoresSel().length) modalCobrancaSequencial(0); else toast('Escolha pelo menos um cliente.'); break;
+    case 'cbr-iniciar-seq': cobrSalvaMsg(); if (devedoresSel().length) modalCobrancaSequencial(0); else toast('Escolha pelo menos um cliente.'); break;
     case 'cbr-tog': { const id = t.dataset.id; cobrSel.has(id) ? cobrSel.delete(id) : cobrSel.add(id); cobrAtualiza(); break; }
     case 'cbr-todos': { const all = devedoresLista().map(d => String(d.key)); if (all.every(k => cobrSel.has(k))) cobrSel.clear(); else all.forEach(k => cobrSel.add(k)); cobrAtualiza(); break; }
     case 'cbr-ind-abrir': {
@@ -11508,7 +11528,26 @@ document.addEventListener('click', async e => {
       const n = document.querySelector(`[data-lemb-n="${k}"]`); if (n) n.textContent = lembResumo(lembCfg(k));
       break;
     }
-    case 'transm-aba': transmSalvaMsg(); if (v === 'c') modalFilaCobranca(); else modalTransmissao(); break;
+    case 'transm-aba': transmSalvaMsg(); cobrSalvaMsg(); if (v === 'c') modalFilaCobranca(); else modalTransmissao(); break;
+    case 'msg-pick': msgPickOpen(t.dataset.k); break;
+    case 'msg-pick-x': if (e.target === t) t.remove(); break;
+    case 'msg-pick-sel': {
+      const k = t.dataset.k, id = t.dataset.id;
+      if (k === 'c') { const mm = cobrModelos().find(x => x.id === id), ta = document.getElementById('cobr-msg'); ls.set('mmr-cobr-sel', id); if (mm) { ls.set('mmr-cobr-msg', mm.texto); if (ta) ta.value = mm.texto; } }
+      else { const mm = transmModelos().find(x => x.id === id), ta = document.getElementById('transm-msg'); if (mm && ta) { ta.value = mm.texto; ls.set('mmr-transm-msg', mm.texto); } }
+      document.querySelectorAll('.mp-pop').forEach(x => x.remove()); break;
+    }
+    case 'cobr-modelos': if (ui.sheet) ui.sheet = null; modalCobrModelos(); break;
+    case 'cobr-modelo-editar': modalCobrModeloEdit(t.dataset.id || ''); break;
+    case 'cobr-modelo-salvar': {
+      const nome = (document.getElementById('cm-nome')?.value || '').trim(), texto = (document.getElementById('cm-texto')?.value || '').trim();
+      if (!nome || !texto) { toast('Escreva o nome e a mensagem.'); break; }
+      const id = t.dataset.id, ms = cobrModelos().map(x => ({ ...x }));
+      if (id) { const x = ms.find(y => y.id === id); if (x) { x.nome = nome; x.texto = texto; } } else ms.push({ id: 'c' + Date.now().toString(36), nome, texto });
+      cobrSetModelos(ms); ls.set('mmr-cobr-msg', ''); toast('Mensagem salva.', 'ok'); modalCobrModelos(); render(); break;
+    }
+    case 'cobr-modelo-apagar': { const ms = cobrModelos().filter(x => x.id !== t.dataset.id); cobrSetModelos(ms.length ? ms : cobrModelosPadrao().slice(0, 1)); ls.set('mmr-cobr-msg', ''); toast('Mensagem apagada.'); modalCobrModelos(); render(); break; }
+    case 'cobr-modelo-usar': { ls.set('mmr-cobr-sel', t.dataset.id); const mm = cobrModelos().find(x => x.id === t.dataset.id), ta = document.getElementById('cobr-msg'); if (mm) { ls.set('mmr-cobr-msg', mm.texto); if (ta) ta.value = mm.texto; } document.querySelectorAll('[data-act="cobr-modelo-usar"]').forEach(b => b.setAttribute('aria-pressed', String(b === t))); break; }
     case 'transm-modelos': if (ui.sheet) ui.sheet = null; modalTransmModelos(); break;
     case 'transm-modelo-editar': modalTransmModeloEdit(t.dataset.id || ''); break;
     case 'transm-modelo-salvar': {
@@ -11560,6 +11599,7 @@ document.addEventListener('click', async e => {
     case 'notif-abrir': { const x = notificacoes(true).find(n => n.id === id); if (!x) break; notifLidas.add(x.id); salvarLidas(); notifIr(x); break; }
     case 'notif-todas-lidas': notificacoes(true).forEach(x => notifLidas.add(x.id)); salvarLidas(); render(); toast('Todas marcadas como lidas.'); break;
     case 'notif-pref': notifPrefs[t.dataset.k] = t.checked; ls.set('mmr-notif-prefs', notifPrefs); render(); break;
+    case 'go-entregas': go('entregas'); break;
     case 'go-vendas-abertas': ui.vt = 'todas'; ui.vf = 'abertas'; ui.vp = 'tudo'; go('vendas'); break;
     case 'go-vendas-receber': ui.vt = 'todas'; ui.vf = 'receber'; ui.vp = 'tudo'; go('vendas'); break;
     case 'vendas-receber-fechar': ui.vf = 'todas'; render(); break;
@@ -11584,6 +11624,7 @@ document.addEventListener('click', async e => {
     case 'go-estoque': go('estoque'); break;
     case 'go-vendas-estornar': ui.vt = 'todas'; ui.vf = 'canceladas'; ui.vp = 'tudo'; go('vendas'); break;
     case 'go-compras': go('compras'); break;
+    case 'go-compras-pagar': ui.cxg = 'cliente'; ui.cxq = ''; ui.kv = 'cpagar'; ui.kg = 'fornecedor'; ui.kp = 'tudo'; ui.kDe = ''; ui.kAte = ''; ui.kq = ''; go('compras'); break;
     case 'go-compras-rel': ui.kp = ui.rp; ui.kDe = ui.rDe; ui.kAte = ui.rAte; go('compras'); break;
     case 'go-caixa-pagar': ui.cxv = 'cpagar'; ui.cp = 'tudo'; ui.cDe = ''; ui.cAte = ''; go('caixa'); break;
     case 'go-caixa-aberto': ui.cxv = v || 'mov'; ui.cp = 'tudo'; ui.cDe = ''; ui.cAte = ''; ui.cfp = 'todas'; go('caixa'); break;
@@ -11889,7 +11930,7 @@ document.addEventListener('click', async e => {
     case 'status': { const ids = t.dataset.ids ? t.dataset.ids.split(',') : [id]; for (const x of ids) { const vd = S.vendas.find(y => y.id === x); if (ids.length > 1 && (!vd || vd.status === v)) continue; await setStatus(x, v); } break; }
     case 'mover': await move(id, Number(v)); break;
     case 'rota-tirar': { const cid = t.dataset.cid; const em = rota().filter(x => !cid || cidadeEntrega(x) === cid); if (!em.length) break; await safe(async () => { for (const x of em) await patch('vendas', x.id, { status: 'separado' }); }, em.length === 1 ? 'Pedido tirado da rota.' : 'Pedidos tirados da rota.'); break; }
-    case 'rota-todos': { const cid = t.dataset.cid; const sep = S.vendas.filter(x => x.status === 'separado' && (!cid || cidadeEntrega(x) === cid)).sort((p, q) => p.ts - q.ts); let o = nextOrdem(); await safe(async () => { for (const x of sep) await patch('vendas', x.id, { status: 'em_rota', ordemRota: o++ }); }, 'Pedidos colocados na rota.'); break; }
+    case 'rota-todos': { const cid = t.dataset.cid; const sep = S.vendas.filter(x => (x.status === 'separado' || x.status === 'recebido') && (!cid || cidadeEntrega(x) === cid)).sort((p, q) => p.ts - q.ts); let o = nextOrdem(); await safe(async () => { for (const x of sep) await patch('vendas', x.id, { status: 'em_rota', ordemRota: o++ }); }, 'Pedidos colocados na rota.'); break; }
     case 'cx-det': if ($modal.innerHTML) closeModal(); modalLanc(t.dataset.col, id, t.dataset.eid); break;
     case 'editar-despesa': if ($modal.innerHTML) closeModal(); modalEditarDespesa(id); break;
     case 'excluir-lanc': excluirLanc(t.dataset.col, id); break;
@@ -12074,7 +12115,7 @@ boot();
 vozInit();
 })();
 </script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(function(r){try{r.update()}catch(_){}}).catch(function(){})})}</script></body><script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.tc-more');if(!b||b.classList.contains('tc-edit'))return;e.stopPropagation();e.preventDefault();var a=b.closest('.item.tc');var o=a.classList.toggle('exp');b.textContent=o?'Ver menos':'Ver mais';b.setAttribute('aria-expanded',o)},true);</script><script>(function(){function tg(a){var o=a.classList.toggle('exp');a.setAttribute('aria-expanded',o)}
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(function(r){try{r.update()}catch(_){}}).catch(function(){})})}</script></body><script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.tc-more');if(!b||b.classList.contains('tc-edit')||b.hasAttribute('data-act'))return;e.stopPropagation();e.preventDefault();var a=b.closest('.item.tc');var o=a.classList.toggle('exp');b.textContent=o?'Ver menos':'Ver mais';b.setAttribute('aria-expanded',o)},true);</script><script>(function(){function tg(a){var o=a.classList.toggle('exp');a.setAttribute('aria-expanded',o)}
 window.addEventListener('click',function(e){if(document.body.dataset.light!=='1')return;var a=e.target.closest&&e.target.closest('.item.tc');if(!a||e.target.closest('button,a,input,select,textarea,label'))return;e.stopPropagation();e.preventDefault();tg(a)},true);
 window.addEventListener('keydown',function(e){if(document.body.dataset.light!=='1'||(e.key!=='Enter'&&e.key!==' '))return;var a=e.target;if(!a.classList||!a.classList.contains('item')||!a.classList.contains('tc'))return;e.stopPropagation();e.preventDefault();tg(a)},true);})();
 </script><script>(function(){var root=document.body,obs;
