@@ -6997,17 +6997,20 @@ function relXLS() {
 }
 /* Excel de verdade (.xlsx): o formato antigo (XML do Excel 2003 com extensão .xls) o celular não deixa compartilhar. Mesmos dados de relXLS. */
 function relXLSX() {
-  const d = relDados(), X = plXml;
-  const cel = (v, r, c, h) => { const ref = plCol(c) + r; return typeof v === 'number' && isFinite(v) ? `<c r="${ref}" s="${h ? 1 : 2}"><v>${v}</v></c>` : `<c r="${ref}"${h ? ' s="1"' : ''} t="inlineStr"><is><t>${X(v)}</t></is></c>`; };
-  const aba = (h, rows) => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols><col min="1" max="${h.length}" width="22" customWidth="1"/></cols><sheetData><row r="1">${h.map((t, c) => cel(String(t), 1, c, true)).join('')}</row>${rows.map((r, i) => `<row r="${i + 2}">${r.map((v, c) => cel(v, i + 2, c)).join('')}</row>`).join('')}</sheetData></worksheet>`;
-  const abas = [
+  const d = relDados();
+  return plXlsxBlob([
     ['Resumo', ['Indicador (' + rPerLabel() + ')', 'Valor'], d.resumo],
     ['Balanço compra x venda', ['Item', 'Valor (R$)'], d.balanco],
     ['Vendas', ['Data', 'Cliente', 'Origem', 'Pagamento', 'Situação', 'Itens', 'Valor (R$)'], d.vendas],
     ['Compras', ['Data', 'Fornecedor', 'Itens', 'Situação', 'Valor (R$)'], d.compras],
     ['Despesas', ['Data', 'Descrição', 'Tipo', 'Valor (R$)'], d.despesas],
     ['Produtos', ['Produto', 'Quantidade', 'Receita (R$)'], d.produtos]
-  ];
+  ]);
+}
+function plXlsxBlob(abas) {
+  const X = plXml;
+  const cel = (v, r, c, h) => { const ref = plCol(c) + r; return typeof v === 'number' && isFinite(v) ? `<c r="${ref}" s="${h ? 1 : 2}"><v>${v}</v></c>` : `<c r="${ref}"${h ? ' s="1"' : ''} t="inlineStr"><is><t>${X(v)}</t></is></c>`; };
+  const aba = (h, rows) => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols><col min="1" max="${h.length}" width="22" customWidth="1"/></cols><sheetData><row r="1">${h.map((t, c) => cel(String(t), 1, c, true)).join('')}</row>${rows.map((r, i) => `<row r="${i + 2}">${r.map((v, c) => cel(v, i + 2, c)).join('')}</row>`).join('')}</sheetData></worksheet>`;
   const H = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', N = 'http://schemas.openxmlformats.org/';
   const arqs = [
     ['[Content_Types].xml', H + `<Types xmlns="${N}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${abas.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
@@ -7040,17 +7043,17 @@ function relPDF() {
 /* PDF de verdade (arquivo), para baixar ou mandar pelo WhatsApp. A biblioteca só é carregada quando precisa. */
 let _pdfLib = null;
 /* Relatório sob medida pela IA: só o que o dono pediu (tipo, período e cidade). Sai em PDF (baixar/compartilhar), texto para WhatsApp ou falado. */
-const REL_TIPOS = { a_receber: 'Contas a receber', a_pagar: 'Contas a pagar (compras)', despesas_a_pagar: 'Despesas a pagar', vendas: 'Vendas', compras: 'Compras', despesas: 'Despesas' };
-function relPers(l) {
+const REL_TIPOS = { a_receber: 'Contas a receber', a_pagar: 'Contas a pagar (compras)', despesas_a_pagar: 'Despesas a pagar', vendas: 'Vendas', compras: 'Compras', despesas: 'Despesas', entradas_caixa: 'Entradas no caixa', saidas_caixa: 'Saídas do caixa', fluxo_caixa: 'Fluxo de caixa (entradas e saídas)', saldos: 'Saldos', entregas: 'Entregas', entregas_pendentes: 'Entregas a fazer', entregues: 'Entregues', resumo: 'Resumo do período' };
+function relSecao(l, tipoForcado) {
   const iso = ts => { const d = new Date(ts); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   const ok = x => /^\d{4}-\d{2}-\d{2}$/.test(x || '');
   let de = ok(l.de) ? l.de : '', ate = ok(l.ate) ? l.ate : '';
   const nd = Math.floor(Number(l.ultimos_dias));
   if (nd > 0 && !de) { de = iso(Date.now() - (nd - 1) * 864e5); ate = ate || iso(Date.now()); }
-  const cid = norm(l.cidade || ''), pes = norm(l.pessoa || ''), tipo = REL_TIPOS[l.tipo_relatorio] ? l.tipo_relatorio : '';
+  const cid = norm(l.cidade || ''), pes = norm(l.pessoa || ''), tipo = REL_TIPOS[tipoForcado] ? tipoForcado : '';
   const noPer = x => (!de || iso(x.ts) >= de) && (!ate || iso(x.ts) <= ate);
   const cidFor = c => norm((S.fornecedores.find(f => norm(f.nome) === norm(c.fornecedor)) || {}).cidade || '');
-  let head, rows, total, nomeTot = 'Total', grupos = null, grpNome = '';
+  let head, rows, total, nomeTot = 'Total', grupos = null, grpNome = '', extras = null;
   const dt = x => new Date(x.ts).toLocaleDateString('pt-BR');
   const dth = x => new Date(x.ts).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
   const agrupa = (arr, nome, val) => { const m = new Map(); arr.forEach(x => { const k = nome(x); const g = m.get(k) || { n: 0, t: 0 }; g.n++; g.t += val(x); m.set(k, g); }); return [...m.entries()].map(([k, g]) => [k, g.n, n2(g.t)]).sort((a, b) => b[2] - a[2]); };
@@ -7077,25 +7080,102 @@ function relPers(l) {
     head = ['Data', 'Descrição', tipo === 'despesas' ? 'Valor' : 'Falta pagar'];
     rows = arr.map(d => [dt(d), d.descricao || 'Despesa', money(val(d))]);
     total = n2(arr.reduce((t, d) => t + val(d), 0));
+  } else if (tipo === 'entradas_caixa' || tipo === 'saidas_caixa' || tipo === 'fluxo_caixa') {
+    const mv = cashMoves('tudo').filter(m => noPer(m) && (!pes || norm(m.desc || '').includes(pes)) && (tipo === 'fluxo_caixa' || m.tipo === (tipo === 'entradas_caixa' ? 'in' : 'out'))).sort((a, b) => a.ts - b.ts);
+    const ent = n2(mv.filter(m => m.tipo === 'in').reduce((t, m) => t + m.valor, 0)), sai = n2(mv.filter(m => m.tipo === 'out').reduce((t, m) => t + m.valor, 0));
+    if (tipo === 'fluxo_caixa') {
+      head = ['Data e hora', 'Descrição', 'Forma', 'Entrada', 'Saída'];
+      rows = mv.map(m => [dth(m), m.desc, FORMAS[m.forma] || m.forma || '', m.tipo === 'in' ? money(m.valor) : '', m.tipo === 'out' ? money(m.valor) : '']);
+      total = n2(ent - sai); nomeTot = 'Saldo do período'; extras = [['Entrou no caixa', ent], ['Saiu do caixa', sai], ['Saldo do período', total]];
+    } else {
+      head = ['Data e hora', 'Descrição', 'Forma', 'Valor'];
+      rows = mv.map(m => [dth(m), m.desc, FORMAS[m.forma] || m.forma || '', money(m.valor)]);
+      total = tipo === 'entradas_caixa' ? ent : sai; nomeTot = tipo === 'entradas_caixa' ? 'Total que entrou' : 'Total que saiu';
+    }
+  } else if (tipo === 'saldos') {
+    const sCx = n2(saldoGeral()), rec = n2(aReceber().reduce((t, v) => t + vFalta(v), 0)), pag = n2(aPagar().reduce((t, c) => t + cFalta(c), 0)), dep = n2(despAPagar().reduce((t, d) => t + restante('despesas', d), 0));
+    head = ['Item', 'Valor'];
+    rows = [['Saldo do caixa hoje', money(sCx)], ['A receber de clientes', money(rec)], ['A pagar a fornecedores (compras)', money(pag)], ['Despesas a pagar', money(dep)]];
+    total = n2(sCx + rec - pag - dep); nomeTot = 'Saldo projetado (caixa + a receber − a pagar)';
+  } else if (tipo === 'entregas' || tipo === 'entregas_pendentes' || tipo === 'entregues') {
+    let arr = vendasValidas().filter(v => noPer(v) && (!cid || norm(cidadeEntrega(v)).includes(cid)) && (!pes || norm(v.cliente?.nome || '').includes(pes)) && (tipo === 'entregas' || (tipo === 'entregues') === (v.status === 'entregue'))).sort((a, b) => a.ts - b.ts);
+    head = ['Data e hora', 'Cliente', 'Cidade', 'Situação', 'Valor'];
+    rows = arr.map(v => [dth(v), v.cliente?.nome || 'Cliente avulso', cidadeEntrega(v), STATUS[v.status] || v.status || '', money(vLiq(v))]);
+    total = n2(arr.reduce((t, v) => t + vLiq(v), 0)); nomeTot = 'Total das entregas';
+    grupos = agrupa(arr, v => STATUS[v.status] || v.status || '', vLiq); grpNome = 'situação';
+  } else if (tipo === 'resumo') {
+    const a = de ? new Date(de + 'T00:00').getTime() : -Infinity, b = ate ? new Date(ate + 'T00:00').getTime() + 864e5 : Infinity;
+    let T; const guarda = _rng; try { _rng = [a, b]; T = totals('_r'); } finally { _rng = guarda; }
+    head = ['Item', 'Valor'];
+    rows = [['Vendas', money(T.vendas)], ['Custo dos morangos vendidos', money(T.cmv)], ['Lucro bruto', money(T.lucroBruto)], ['Compras na roça', money(T.compras)], ['Despesas', money(T.despesas)], ['Entrou no caixa', money(T.entradas)], ['Saiu do caixa', money(T.saidas)]];
+    total = n2(T.resultado); nomeTot = 'Resultado (vendas − custo − despesas)';
   } else return null;
   const f = x => x.split('-').reverse().join('/');
   const filtros = [cid && ('cidade ' + l.cidade), pes && ('"' + l.pessoa + '"'), de && ('de ' + f(de) + (ate && ate !== de ? ' a ' + f(ate) : ''))].filter(Boolean);
   const titulo = REL_TIPOS[tipo] + (filtros.length ? ' · ' + filtros.join(' · ') : '');
-  const texto = '🍓 *Morangos Made in Roça*\n*' + titulo + '*\n' + (rows.length ? rows.map(r => '• ' + (grupos ? r : r.slice(1)).join(' · ')).join('\n') : 'Nada encontrado.') + '\n\n*' + nomeTot + ': ' + money(total) + '* (' + rows.length + ' ' + (rows.length === 1 ? 'registro' : 'registros') + ')'
+  const texto = '🍓 *Morangos Made in Roça*\n*' + titulo + '*\n' + (rows.length ? rows.map(r => '• ' + (head[0] === 'Data' ? r.slice(1) : head.includes('Entrada') ? [r[0], r[1], r[2], r[3] ? 'entrou ' + r[3] : 'saiu ' + r[4]].filter(Boolean) : r).join(' · ')).join('\n') : 'Nada encontrado.') + '\n\n*' + nomeTot + ': ' + money(total) + '*' + (head[0] === 'Item' ? '' : ' (' + rows.length + ' ' + (rows.length === 1 ? 'registro' : 'registros') + ')')
+    + (extras ? '\n' + extras.map(e => '• ' + e[0] + ': ' + money(e[1])).join('\n') : '')
     + (grupos && grupos.length ? '\n\n*Por ' + grpNome + '*\n' + grupos.map(g => '• ' + g[0] + ' · ' + g[1] + (g[1] === 1 ? ' lançamento' : ' lançamentos') + ' · ' + money(g[2])).join('\n') : '');
-  const falado = titulo + ': ' + rows.length + ' ' + (rows.length === 1 ? 'registro' : 'registros') + ', total ' + money(total) + '. ' + rows.map(r => r[1] + ' ' + r[r.length - 1]).join('; ') + (grupos && grupos.length ? '. Por ' + grpNome + ': ' + grupos.map(g => g[0] + ' ' + money(g[2])).join('; ') : '');
-  return { tipo, titulo, head, rows, total, grupos, grpNome, texto, falado, nome: 'relatorio-' + tipo.replace(/_/g, '-') + (cid ? '-' + cid.replace(/\W+/g, '-') : '') + '.pdf' };
+  const falado = titulo + ': ' + (head[0] === 'Item' ? '' : rows.length + ' ' + (rows.length === 1 ? 'registro' : 'registros') + ', ') + (nomeTot === 'Total' ? 'total' : nomeTot.replace(/ \(.*$/, '').toLowerCase()) + ' ' + money(total) + '. ' + (extras ? extras.slice(0, 2).map(e => e[0] + ' ' + money(e[1])).join('; ') + '. ' : '') + rows.map(r => head[0] === 'Item' ? r[0] + ' ' + r[1] : head.includes('Entrada') ? r[1] + ' ' + (r[3] || r[4]) : r[1] + ' ' + r[r.length - 1]).join('; ') + (grupos && grupos.length ? '. Por ' + grpNome + ': ' + grupos.map(g => g[0] + ' ' + money(g[2])).join('; ') : '');
+  return { tipo, titulo, head, rows, total, nomeTot, extras, grupos, grpNome, texto, falado, nome: 'relatorio-' + tipo.replace(/_/g, '-') + (cid ? '-' + cid.replace(/\W+/g, '-') : '') + '.pdf' };
+}
+/* Excel e CSV do relatório por tipo ou misto: uma aba (ou bloco) por seção; valores em R$ viram número na planilha */
+const relNumDe = v => { const t = String(v ?? '').trim(); if (!/^[−-]?R\$\s?[\d.]+,\d{2}$/.test(t)) return v; return Number(t.replace(/[−]/, '-').replace('R$', '').replace(/\s/g, '').replace(/\./g, '').replace(',', '.')); };
+function relPersXLSX(R) {
+  const usados = new Set();
+  const abas = (R.secoes || [R]).map(x => { let n = REL_TIPOS[x.tipo].replace(/ \(.*\)$/, '').replace(/[\\/?*\[\]:]/g, ' ').slice(0, 31).trim() || 'Relatório', k = 2; while (usados.has(n)) n = n.slice(0, 28) + ' ' + k++; usados.add(n);
+    const linhas = x.rows.map(r => r.map(relNumDe));
+    if (x.extras) x.extras.forEach(e => linhas.push([e[0], '', '', e[1]].slice(0, x.head.length)));
+    else linhas.push([x.nomeTot, ...Array(Math.max(0, x.head.length - 2)).fill(''), x.total]);
+    if (x.grupos && x.grupos.length) { linhas.push([]); linhas.push(['Total por ' + x.grpNome, 'Lançamentos', 'Valor']); x.grupos.forEach(g => linhas.push([g[0], g[1], g[2]])); }
+    return [n, x.head, linhas]; });
+  return plXlsxBlob(abas);
+}
+function relPersCSV(R) {
+  const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"', L = [];
+  (R.secoes || [R]).forEach((x, i) => { if (i) L.push(''); L.push(q(R.secoes && R.secoes.length > 1 ? REL_TIPOS[x.tipo] : x.titulo)); L.push(x.head.map(q).join(';')); x.rows.forEach(r => L.push(r.map(c => q(relNumDe(c) === c ? c : String(relNumDe(c)).replace('.', ','))).join(';')));
+    if (x.extras) x.extras.forEach(e => L.push([q(e[0]), '', '', q(String(e[1]).replace('.', ','))].slice(0, x.head.length).join(';'))); else L.push([q(x.nomeTot), ...Array(Math.max(0, x.head.length - 2)).fill(''), q(String(x.total).replace('.', ','))].join(';'));
+    if (x.grupos && x.grupos.length) { L.push(''); L.push([q('Total por ' + x.grpNome), q('Lançamentos'), q('Valor')].join(';')); x.grupos.forEach(g => L.push([q(g[0]), g[1], String(g[2]).replace('.', ',')].join(';'))); } });
+  return '\ufeff' + L.join('\r\n');
+}
+/* relatório de uma parte ou MISTO (vários tipos juntos): tipos_relatorio é uma lista; tipo_relatorio ainda vale sozinho */
+function relPers(l) {
+  const lista = [];
+  [].concat(Array.isArray(l.tipos_relatorio) ? l.tipos_relatorio : [], String(l.tipo_relatorio || '').split(/[,;]/)).map(x => String(x || '').trim()).forEach(t => { if (REL_TIPOS[t] && !lista.includes(t)) lista.push(t); });
+  if (!lista.length) return null;
+  const sec = lista.map(t => relSecao(l, t)).filter(Boolean);
+  if (!sec.length) return null;
+  if (sec.length === 1) return Object.assign(sec[0], { secoes: [sec[0]] });
+  const filtros = sec[0].titulo.includes(' · ') ? ' · ' + sec[0].titulo.split(' · ').slice(1).join(' · ') : '';
+  const titulo = 'Relatório misto: ' + sec.map(x => REL_TIPOS[x.tipo].replace(/ \(.*\)$/, '')).join(', ') + filtros;
+  const texto = '🍓 *Morangos Made in Roça*\n*' + titulo + '*\n\n' + sec.map(x => x.texto.split('\n').slice(2).join('\n').trim().replace(/^/, '*' + REL_TIPOS[x.tipo] + '*\n')).join('\n\n──────────\n\n');
+  const falado = sec.map(x => x.falado).join(' ');
+  const rows = [].concat(...sec.map(x => x.rows));
+  return { tipo: 'misto', titulo, head: sec[0].head, rows, total: null, secoes: sec, texto, falado, nome: 'relatorio-misto.pdf' };
+}
+/* uma seção do PDF: título, tabela com total, resumo do caixa e totais por pessoa/situação */
+function relPersSecaoPDF(doc, R, y, primeiro) {
+  const L = v => String(v ?? '').replace(/−/g, '-').replace(/[\u{1F300}-\u{1FAFF}]/gu, '').trim();
+  const est = { styles: { fontSize: 8.5, cellPadding: 3 }, headStyles: { fillColor: [196, 20, 27] }, footStyles: { fillColor: [240, 240, 240], textColor: 20 }, margin: { left: 40, right: 40 } };
+  const ultimo = () => (doc.lastAutoTable ? doc.lastAutoTable.finalY : y);
+  if (y > 740) { doc.addPage(); y = 48; }
+  doc.setFontSize(12); doc.setTextColor(30); doc.text(L(primeiro ? R.titulo : REL_TIPOS[R.tipo]), 40, y); y += 8;
+  if (!R.rows.length) { doc.setFontSize(9); doc.text('Nada encontrado com esses filtros.', 40, y + 12); return y + 30; }
+  const num = R.head[0] === 'Item';
+  doc.autoTable(Object.assign({ startY: y, head: [R.head.map(L)], body: R.rows.map(r => r.map(L)), foot: num ? [[L(R.nomeTot), L(money(R.total))]] : (R.extras ? undefined : [[...R.head.slice(0, -1).map((_, i) => i === 0 ? L(R.nomeTot) : ''), L(money(R.total))]]) }, est));
+  if (R.extras) doc.autoTable(Object.assign({ startY: ultimo() + 10, body: R.extras.map(e => [L(e[0]), L(money(e[1]))]), theme: 'plain' }, est, { styles: { fontSize: 9.5, cellPadding: 2, fontStyle: 'bold' } }));
+  if (R.grupos && R.grupos.length) { let y0 = ultimo() + 20; if (y0 > 740) { doc.addPage(); y0 = 48; } doc.setFontSize(11); doc.setTextColor(30); doc.text(L('Total por ' + R.grpNome), 40, y0);
+    doc.autoTable(Object.assign({ startY: y0 + 8, head: [[L(R.grpNome === 'cliente' ? 'Cliente' : R.grpNome === 'fornecedor' ? 'Fornecedor' : 'Situação'), 'Lancamentos', 'Valor']], body: R.grupos.map(g => [L(g[0]), String(g[1]), L(money(g[2]))]), foot: [['Total', String(R.rows.length), L(money(R.total))]] }, est)); }
+  return ultimo() + 28;
 }
 async function relPersPDF(R) {
   try { await relPdfLib(); const { jsPDF } = window.jspdf, doc = new jsPDF({ unit: 'pt', format: 'a4' });
     const L = v => String(v ?? '').replace(/−/g, '-').replace(/[\u{1F300}-\u{1FAFF}]/gu, '').trim();
     doc.setFontSize(18); doc.setTextColor(196, 20, 27); doc.text('Morangos Made in Roça', 40, 48);
-    doc.setFontSize(12); doc.setTextColor(30); doc.text(L(R.titulo), 40, 68);
-    doc.setFontSize(9); doc.setTextColor(90); doc.text(L('Gerado em ' + new Date().toLocaleString('pt-BR')), 40, 82);
-    if (R.rows.length) doc.autoTable({ startY: 94, head: [R.head.map(L)], body: R.rows.map(r => r.map(L)), foot: [[...R.head.slice(0, -1).map((_, i) => i === 0 ? 'Total' : ''), money(R.total)].map(L)], styles: { fontSize: 8.5, cellPadding: 3 }, headStyles: { fillColor: [196, 20, 27] }, footStyles: { fillColor: [240, 240, 240], textColor: 20 }, margin: { left: 40, right: 40 } });
-    else doc.text('Nada encontrado com esses filtros.', 40, 106);
-    if (R.rows.length && R.grupos && R.grupos.length) { const y0 = (doc.lastAutoTable ? doc.lastAutoTable.finalY : 106) + 22; doc.setFontSize(12); doc.setTextColor(30); doc.text(L('Total por ' + R.grpNome), 40, y0);
-      doc.autoTable({ startY: y0 + 8, head: [[L(R.grpNome === 'cliente' ? 'Cliente' : 'Fornecedor'), 'Lancamentos', R.tipo === 'a_receber' ? 'Falta receber' : 'Falta pagar']], body: R.grupos.map(g => [L(g[0]), String(g[1]), L(money(g[2]))]), foot: [['Total', String(R.rows.length), L(money(R.total))]], styles: { fontSize: 8.5, cellPadding: 3 }, headStyles: { fillColor: [196, 20, 27] }, footStyles: { fillColor: [240, 240, 240], textColor: 20 }, margin: { left: 40, right: 40 } }); }
+    doc.setFontSize(9); doc.setTextColor(90); doc.text(L('Gerado em ' + new Date().toLocaleString('pt-BR')), 40, 62);
+    const secs = R.secoes || [R], misto = secs.length > 1; let y = 84;
+    if (misto) { doc.setFontSize(12); doc.setTextColor(30); const t = doc.splitTextToSize(L(R.titulo), 515); doc.text(t, 40, y); y += t.length * 14 + 6; }
+    secs.forEach(x => { y = relPersSecaoPDF(doc, x, y, !misto); });
     return doc.output('blob'); } catch { return null; }
 }
 /* resumo por WhatsApp pela IA: vai para Relatórios e abre o WhatsApp no número salvo (igual Exportar → Resumo no WhatsApp); se o celular bloquear a abertura, aparece o botão */
@@ -9710,7 +9790,9 @@ function iaAcoesExtras(f) {
   it.formato = { type: 'string', enum: ['pdf', 'excel', 'csv', 'whatsapp', 'pdf_compartilhar', 'excel_compartilhar', 'csv_compartilhar', ''], description: 'Só para relatorio/exportar: pdf, excel (.xls) ou csv = baixa o arquivo; whatsapp = manda o resumo em texto direto ao número salvo; pdf_compartilhar, excel_compartilhar ou csv_compartilhar = abre o compartilhar do celular com o arquivo (o dono escolhe o WhatsApp e o contato).' };
   it.de = { type: 'string', description: 'Só para relatorio com período personalizado: data inicial AAAA-MM-DD.' };
   it.ate = { type: 'string', description: 'Só para relatorio com período personalizado: data final AAAA-MM-DD.' };
-  it.tipo_relatorio = { type: 'string', enum: ['a_receber', 'a_pagar', 'despesas_a_pagar', 'vendas', 'compras', 'despesas', ''], description: 'Só para acao relatorio quando o dono pede um relatório SÓ de uma parte: a_receber (clientes que devem), a_pagar (compras a pagar a fornecedores), despesas_a_pagar, vendas, compras ou despesas. Combine com cidade, pessoa, ultimos_dias ou de/ate. Deixe vazio para o relatório geral.' };
+  const REL_ENUM = ['a_receber', 'a_pagar', 'despesas_a_pagar', 'vendas', 'compras', 'despesas', 'entradas_caixa', 'saidas_caixa', 'fluxo_caixa', 'saldos', 'entregas', 'entregas_pendentes', 'entregues', 'resumo'];
+  it.tipo_relatorio = { type: 'string', enum: [...REL_ENUM, ''], description: 'Só para acao relatorio quando o dono pede um relatório SÓ de uma parte: a_receber (clientes que devem), a_pagar (compras a pagar a fornecedores), despesas_a_pagar, vendas, compras, despesas, entradas_caixa (o que entrou), saidas_caixa (o que saiu), fluxo_caixa (entradas e saídas com saldo), saldos (caixa, a receber, a pagar), entregas, entregas_pendentes, entregues ou resumo (resultado do período). Combine com cidade, pessoa, ultimos_dias ou de/ate. Deixe vazio para o relatório geral.' };
+  it.tipos_relatorio = { type: 'array', items: { type: 'string', enum: REL_ENUM }, description: 'Relatório MISTO: quando o dono pede VÁRIAS partes juntas no mesmo relatório (ex.: vendas, despesas e saldos), liste todos os tipos aqui, com acao=relatorio. Vale PDF, Excel, CSV ou resumo no WhatsApp. Para uma parte só, use tipo_relatorio.' };
   it.cidade = { type: 'string', description: 'Só para relatorio por tipo: filtra pela cidade do cliente (ex.: Piedade, Sorocaba). Use o nome como está nos cadastros.' };
   it.ultimos_dias = { type: 'number', description: 'Só para relatorio por tipo: últimos N dias contando hoje (ex.: 10). Para um dia só, use de e ate com a mesma data.' };
   it.etapa = { type: 'string', enum: ['iniciar', 'abrir_whatsapp', 'pular', ''], description: 'Só para envio_sequencia: iniciar = começa o envio em sequência dos marcados (botão Enviar em sequência / Iniciar cobrança); abrir_whatsapp = abre o WhatsApp do cliente da vez com a mensagem; pular = passa para o próximo.' };
@@ -10164,7 +10246,7 @@ const IA_ACOES_TXT = `AÇÕES NO APP (valem para texto, arquivo ou voz):
 - Rotas de entrega: use acao=rota com operacao_rota. "coloca o João na rota" = colocar; "tira da rota" = tirar; "marca como entregue" = entregue; "marca como a entregar" = a_entregar; "coloca todos na rota" / "tira todos" = colocar_todos / tirar_todos (cidades[0] para uma cidade só); "sobe o João uma posição", "coloca o João em primeiro" = mover (direcao, passos ou posicao); "abre o mapa da rota", "abre rota de hoje", "abre rotas de hoje" = abrir_painel (nunca abrir_tela para isso); "otimiza a rota" = otimizar; "abre no Maps", "abre no Google Maps", "abre o Google Maps" = abrir_maps (abre a rota no aplicativo, sem abrir o painel); "muda a partida para ..." = definir_partida com endereco ou CEP. A rota atual e os pedidos a entregar estão nos DADOS DO APP.
 - Na janela de Transmissão ou Cobrança, use acao=selecao_envio: "todos", "ninguém", marcar ou desmarcar por cidade e/ou nomes. Na Cobrança todos já vêm marcados.
 - Configurações: "abra configurações, assistente de voz" (ou qualquer item: aparência, notificações, categorias, rotas, período padrão...) = acao=abrir_config com submenu, num só pedido. Só "abra configurações" = abrir_tela config.
-- Relatório SÓ do que ele pedir ("contas a receber de Piedade em PDF", "resumo no WhatsApp das contas a pagar", "vendas dos últimos 10 dias", "vendas do dia 12"): acao=relatorio com tipo_relatorio (a_receber, a_pagar, despesas_a_pagar, vendas, compras, despesas), cidade, pessoa, ultimos_dias ou de/ate, operacao_relatorio exportar e formato pdf ou whatsapp (resumo em texto), ou resumir para falar. Qualquer cidade cadastrada vale. "Vendas a receber" ou "contas a receber" = tipo a_receber; "compras a pagar" ou "contas a pagar" = tipo a_pagar. Esses dois relatórios trazem cada lançamento com dia, hora e nome, o total e, embaixo, o total por cliente (a receber) ou por fornecedor (a pagar).
+- Relatório SÓ do que ele pedir ("contas a receber de Piedade em PDF", "resumo no WhatsApp das contas a pagar", "vendas dos últimos 10 dias", "vendas do dia 12", "o que entrou e saiu do caixa na semana", "saldos", "entregas pendentes"): acao=relatorio com tipo_relatorio (a_receber, a_pagar, despesas_a_pagar, vendas, compras, despesas, entradas_caixa = o que entrou, saidas_caixa = o que saiu, fluxo_caixa = entradas e saídas com saldo, saldos = caixa + a receber + a pagar, entregas, entregas_pendentes, entregues, resumo = resultado do período), cidade, pessoa, ultimos_dias ou de/ate, operacao_relatorio exportar e formato pdf, excel, csv ou whatsapp (resumo em texto), ou resumir para falar. Qualquer cidade cadastrada vale. RELATÓRIO MISTO: quando ele pedir VÁRIAS partes juntas ("relatório de vendas, despesas e saldos em PDF", "manda no WhatsApp as contas a pagar, a receber e o fluxo de caixa", "tudo do caixa, compras e entregas em Excel"), use acao=relatorio com tipos_relatorio (a lista de tipos) e o mesmo formato: sai UM só relatório com uma parte para cada tipo (no Excel, uma aba para cada). "Fluxo de caixa" e "movimentações do caixa" = fluxo_caixa; "o que entrou" = entradas_caixa; "o que saiu" = saidas_caixa; "saldo" = saldos; "entregas" = entregas (ou entregas_pendentes/entregues se ele disser a situação). "Vendas a receber" ou "contas a receber" = tipo a_receber; "compras a pagar" ou "contas a pagar" = tipo a_pagar. Esses dois relatórios trazem cada lançamento com dia, hora e nome, o total e, embaixo, o total por cliente (a receber) ou por fornecedor (a pagar).
 - Relatórios: "abre o relatório de 7 dias", "exporta o relatório em PDF/Excel/CSV", "compartilha o relatório em PDF" / "manda o relatório por WhatsApp" (formato pdf_compartilhar/excel_compartilhar/csv_compartilhar = abre o compartilhar do celular com o arquivo, o dono escolhe o WhatsApp; faça direto sem perguntar nada, sem formato dito use pdf_compartilhar, sem período o atual; whatsapp = só o resumo em texto, enviado direto ao número salvo — use whatsapp só quando ele pedir o resumo/texto) (período do pedido ou o atual), "me diz o relatório de hoje" = acao=relatorio com operacao_relatorio (abrir, exportar ou resumir), periodo ou de/ate e formato. Resumir diz os números do período.`;
 const IA_TELAS = { inicio: 'Início', vendas: 'Vendas', entregas: 'Entregas', caixa: 'Caixa', relatorios: 'Relatórios', conversas: 'Chat', estoque: 'Estoque', compras: 'Compras na roça', noticias: 'Notícias', clientes: 'Clientes', fornecedores: 'Fornecedores', config: 'Configurações', notificacoes: 'Notificações', ajuda: 'Ajuda' };
 const IA_STATUS = { recebido: 'pedido recebido', separado: 'separado', em_rota: 'na rota', entregue: 'entregue' };
@@ -10244,15 +10326,18 @@ function iaPreparaAcao(o, l) {
     };
   } else if (l.acao === 'relatorio') {
     const op = ['abrir', 'exportar', 'resumir'].includes(l.operacao_relatorio) ? l.operacao_relatorio : '';
-    if (l.tipo_relatorio && op !== 'abrir') {
-      const R = relPers(l), fm = String(l.formato || ''), zap = fm === 'whatsapp', pdf = /^pdf/.test(fm) || (!zap && op === 'exportar');
-      if (!R) o.problemas.push('não entendi qual relatório (a receber, a pagar, vendas, compras ou despesas)');
+    if ((l.tipo_relatorio || (Array.isArray(l.tipos_relatorio) && l.tipos_relatorio.length)) && op !== 'abrir') {
+      const R = relPers(l), fm = String(l.formato || ''), zap = fm === 'whatsapp', xl = /^excel/.test(fm), cs = /^csv/.test(fm);
+      if (!R) o.problemas.push('não entendi qual relatório (a receber, a pagar, vendas, compras, despesas, caixa, saldos, entregas ou resumo)');
       else {
-        o.resumo = op === 'resumir' ? R.falado : R.titulo + ': ' + R.rows.length + ' ' + (R.rows.length === 1 ? 'registro' : 'registros') + ', total ' + money(R.total) + (zap ? ' · resumo para o WhatsApp' : ' · PDF');
+        const nome = ext => R.nome.replace(/\.pdf$/, '.' + ext), fmtTxt = zap ? ' · resumo para o WhatsApp' : xl ? ' · Excel' : cs ? ' · CSV' : ' · PDF';
+        o.resumo = op === 'resumir' ? R.falado : R.titulo + ': ' + (R.secoes && R.secoes.length > 1 ? R.secoes.length + ' partes' : R.rows.length + ' ' + (R.rows.length === 1 ? 'registro' : 'registros') + (R.total != null ? ', total ' + money(R.total) : '')) + fmtTxt;
         o.dito = op === 'resumir' ? R.falado : ''; o.seguro = true;
         o.exec = async () => {
           if (op === 'resumir') return;
           if (zap) { relZapIA(R.texto); return; }
+          if (xl) { docExportar(nome('xlsx'), relPersXLSX(R), R.titulo); return; }
+          if (cs) { docExportar(nome('csv'), new Blob([relPersCSV(R)], { type: 'text/csv;charset=utf-8' }), R.titulo); return; }
           const b = await relPersPDF(R); if (!b) { toast('Não consegui gerar o PDF agora.'); return; }
           docExportar(R.nome, b, R.titulo);
         };
