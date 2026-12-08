@@ -1,4 +1,4 @@
-const CACHE_NAME = 'morangos-gestao-v3';
+const CACHE_NAME = 'morangos-gestao-v13';
 const APP_SHELL = [
   './',
   './?v=2',
