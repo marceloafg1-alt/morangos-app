@@ -8781,7 +8781,7 @@ function gCadastros(k) {
   const cs = sortedClientes(), fs = sortedFornecedores();
   const { cardCli, cardForn } = cadBuild();
   const linha = (c, ehC) => { const sub = ehC ? (c.tipo === 'comercio' ? 'Comércio' : 'Pessoa') + (c.telefone ? ' · ' + c.telefone : '') : (c.produtos || (c.tipo === 'empresa' ? 'Empresa' : 'Produtor')); const aberto = ehC ? cliVendas(c).some(v => !v.pago && v.status !== 'cancelado') : fornCompras(c).some(x => !x.pago);
-    return `<button type="button" class="cad-row" data-act="cad-abrir" data-k="${ehC ? 'c' : 'f'}" data-id="${c.id}" aria-label="${esc(c.nome)}: abrir cadastro"><span class="cad-av">${cadAvatar(c.nome)}</span><span class="cad-tx"><b>${esc(c.nome)}</b><small>${esc(sub)}</small></span>${aberto ? `<span class="cad-dot" title="${ehC ? 'Tem valor em aberto' : 'Tem valor a pagar'}"></span>` : ''}<span class="cad-ch">${ic('right')}</span></button>`; };
+    return `<button type="button" class="cad-row" data-act="cad-abrir" data-k="${ehC ? 'c' : 'f'}" data-id="${c.id}" aria-label="${esc(c.nome)}: abrir cadastro"><span class="cad-av">${cadAvatar(c.nome)}</span><span class="cad-tx"><b class="cad-nome" data-full="${esc(c.nome)}">${esc(c.nome)}</b><small>${esc(sub)}</small></span>${aberto ? `<span class="cad-dot" title="${ehC ? 'Tem valor em aberto' : 'Tem valor a pagar'}"></span>` : ''}<span class="cad-ch">${ic('right')}</span></button>`; };
   const ehC = k === 'c';
   const vazio = ehC ? emptyBox('Nenhum cliente ainda. Cadastre quem compra de você para lançar vendas mais rápido.', canWrite ? '<button class="btn primary" data-act="novo-cliente">Novo cliente</button>' : '')
     : emptyBox('Nenhum fornecedor ainda. Cadastre os produtores de quem você compra para registrar as compras mais rápido.', canWrite ? '<button class="btn primary" data-act="novo-fornecedor">Novo fornecedor</button>' : '');
@@ -11559,6 +11559,21 @@ document.addEventListener('input', async e => {
   (r.rua ? f.elements['numero'] : f.elements['rua']).focus();
 });
 /* alternar cliente/fornecedor não tira o foco do campo de nome: o teclado do celular continua aberto */
+/* Lista de Cadastros: abrevia só o necessário para o nome caber (nomes do meio, da esquerda para a direita, viram inicial); o card mostra o nome inteiro */
+(function () {
+  const lig = /^(d[aeo]s?|e)$/i; let agenda = 0;
+  function ajusta() {
+    agenda = 0;
+    document.querySelectorAll('.cad-nome[data-full]:not([data-ok])').forEach(b => {
+      if (!b.clientWidth) return; /* ainda não está na tela: tenta de novo na próxima */
+      const w = b.dataset.full.trim().split(/\s+/); b.textContent = w.join(' ');
+      for (let i = 1; i < w.length - 1 && b.scrollWidth > b.clientWidth; i++) if (!lig.test(w[i]) && w[i].length > 2) { w[i] = w[i][0].toUpperCase() + '.'; b.textContent = w.join(' '); }
+      b.title = b.dataset.full; b.dataset.ok = '1';
+    });
+  }
+  new MutationObserver(() => { if (!agenda) agenda = requestAnimationFrame(ajusta); }).observe(document.documentElement, { childList: true, subtree: true });
+  addEventListener('resize', () => { document.querySelectorAll('.cad-nome[data-ok]').forEach(b => b.removeAttribute('data-ok')); ajusta(); });
+})();
 document.addEventListener('mousedown', e => { if (e.target.closest && e.target.closest('.cad-tog')) e.preventDefault(); });
 document.addEventListener('click', async e => {
   const t = e.target.closest('[data-act]');
